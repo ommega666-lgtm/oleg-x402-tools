@@ -1,24 +1,56 @@
 # OLEG x402 Audit Tools (`io.github.foredstudio/oleg-x402-tools`)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering 7 pay-per-call security, AI-readiness, OpenAPI, and infrastructure audits over **x402 v2.3** (Base mainnet USDC, `eip155:8453`).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **29 pay-per-call** Web3/EVM/Solana risk, DevSecOps, GEO AI-readiness, OpenAPI, and infrastructure audit endpoints plus **51 MCP tools** (26 paid + 25 free `sample_*` previews) over **x402 v2.7** (Base mainnet USDC, `eip155:8453`).
 
 ## Remote Endpoints
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp`
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (51 tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
+- **Service Manifest**: `https://x402.fored.id/.well-known/x402-service.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
+- **LLM Index**: `https://x402.fored.id/llms.txt`
 - **Health**: `https://x402.fored.id/health`
-- **Payment Rail**: x402 v2.3, USDC on Base (`eip155:8453`)
+- **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`, payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`)
 
-## Available Paid Audit Tools (v2.3.0)
-| Endpoint | Tool | Price (Base USDC) | Description |
+## New in v2.7.0 (Web3, DevSecOps & GEO AI-Agent APIs)
+| Endpoint | MCP Tool | Price (Base USDC) | Description |
 |---|---|---:|---|
-| `/api/dns-tls-audit` | DNS & TLS Security Audit | `$0.05` | Live DNS (A/AAAA/MX/NS/SPF/DMARC/CAA), TLS validity & HTTPS headers audit (0–100 score) |
-| `/api/repo-audit` | GitHub Supply-Chain Audit | `$0.10` | Public GitHub repository trust score (0–100): SPDX license, commit freshness, releases, SECURITY.md |
-| `/api/x402-probe` | x402 v2 Compliance Probe | `$0.05` | Probes any public URL for HTTP 402, `PAYMENT-REQUIRED` decode, network/asset/payTo & latency |
-| `/api/headers-security-audit` | HTTP Security Headers Audit | `$0.05` | Deep HSTS, CSP, X-Frame-Options, COOP/COEP/CORP, Permissions-Policy & Set-Cookie audit (A–F grade) |
-| `/api/robots-llms-audit` | AI-Readiness & Robots/LLMs Audit | `$0.05` | Audits `robots.txt`, `sitemap.xml`, `llms.txt`, `ai-plugin.json`, `agent.json` & `.well-known/x402` |
-| `/api/ssl-cert-inspect` | X.509/TLS Certificate Inspector | `$0.05` | Detailed certificate & chain inspection: SANs, key info, expiry days, cipher suite, OCSP/CA URIs |
-| `/api/openapi-lint` | OpenAPI / Swagger Security Linter | `$0.10` | Validates & security-audits public OpenAPI/Swagger JSON specs, auth schemes & sensitive query params |
+| `/api/evm-wallet-risk-audit` | `evm_wallet_risk_audit` | `$0.05` | Base & Ethereum wallet/contract risk audit: EOA vs contract, EIP-1167/1967 proxy, bytecode flags, ETH/USDC balances, nonce |
+| `/api/solana-token-audit` | `solana_token_audit` | `$0.05` | Solana mainnet SPL & Token-2022 mint/account audit: `mintAuthority`, `freezeAuthority`, `permanentDelegate`, supply & verdict |
+| `/api/github-pr-security-audit` | `github_pr_security_audit` | `$0.10` | GitHub PR diff security & supply-chain scanner: hardcoded secrets, `eval`/shell sinks, `.github/workflows` & dependency drift |
+| `/api/evm-abi-selector-decode` | `evm_abi_selector_decode` | `$0.02` | Smart contract 4-byte selector & ABI calldata decoder (local + OpenChain) with unlimited ERC-20/NFT approval risk flags |
+| `/api/geo-ai-readiness-audit` | `geo_ai_readiness_audit` | `$0.05` | GEO & AI-agent readiness audit: `llms.txt`, `llms-full.txt`, AI crawler matrix (`GPTBot`/`ClaudeBot`/`PerplexityBot`), JSON-LD, `agent.json`, `x402` |
+
+## Full Paid Catalog (v2.7.0 — 29 Base USDC Routes)
+| Endpoint | Price (Base USDC) | Category | Description |
+|---|---:|---|---|
+| `/api/evm-wallet-risk-audit` | `$0.05` | Web3 / Risk | Base & Ethereum wallet & smart contract risk audit |
+| `/api/solana-token-audit` | `$0.05` | Web3 / Risk | Solana SPL & Token-2022 mint/account risk audit |
+| `/api/github-pr-security-audit` | `$0.10` | DevSecOps | GitHub Pull Request diff security & supply-chain audit |
+| `/api/evm-abi-selector-decode` | `$0.02` | Web3 / Dev | EVM 4-byte selector & calldata decoder with approval risk flags |
+| `/api/geo-ai-readiness-audit` | `$0.05` | GEO / AI | Generative Engine Optimization & AI-agent readiness audit |
+| `/api/jwt-security-audit` | `$0.05` | Security | Zero-trust JWT header & claims auditor (`alg=none`, weak HS*, `jku`/`x5u`, PII) |
+| `/api/cron-explain` | `$0.02` | DevOps | 5-field cron validator, English explainer, next 5 UTC runs & POSIX gotchas |
+| `/api/cors-preflight-audit` | `$0.05` | Security | CORS preflight & origin-reflection vulnerability probe |
+| `/api/security-txt-audit` | `$0.05` | Compliance | RFC 9116 `/.well-known/security.txt` & PGP signature audit |
+| `/api/csp-policy-audit` | `$0.05` | Security | Content-Security-Policy XSS & clickjacking bypass analyzer |
+| `/api/dns-tls-audit` | `$0.05` | Infra | DNS (A/AAAA/MX/NS/SPF/DMARC/CAA), TLS validity & HTTPS headers audit |
+| `/api/repo-audit` | `$0.10` | Supply Chain | GitHub repository trust score (0–100): SPDX license, freshness, releases, `SECURITY.md` |
+| `/api/x402-probe` | `$0.05` | x402 | Probes any public URL for HTTP 402, `PAYMENT-REQUIRED` decode & latency |
+| `/api/headers-security-audit` | `$0.05` | Security | Deep HSTS, CSP, X-Frame-Options, COOP/COEP/CORP & Set-Cookie audit (A–F) |
+| `/api/robots-llms-audit` | `$0.05` | AI / SEO | Audits `robots.txt`, `sitemap.xml`, `llms.txt`, `ai-plugin.json`, `agent.json` & `.well-known/x402` |
+| `/api/ssl-cert-inspect` | `$0.05` | Infra | X.509/TLS certificate & chain inspection: SANs, expiry, cipher suite, OCSP |
+| `/api/openapi-lint` | `$0.10` | API | Validates & security-audits OpenAPI/Swagger JSON specs & auth schemes |
+| `/api/rdap-domain-audit` | `$0.05` | Infra | RDAP domain age, registrar, expiry, DNSSEC & EPP lock flags |
+| `/api/email-auth-audit` | `$0.05` | Security | Email anti-spoofing audit (SPF, DMARC, MX, MTA-STS, TLS-RPT, BIMI) |
+| `/api/npm-pkg-audit` | `$0.05` | Supply Chain | npm package age, maintainers, deprecation, license & trust score |
+| `/api/pypi-pkg-audit` | `$0.05` | Supply Chain | PyPI package releases, license, Python versions, yanked check & trust score |
+| `/api/github-repo-health` | `$0.10` | Supply Chain | GitHub community profile, contributor bus-factor & engineering health score |
+| `/api/seo-meta-audit` | `$0.05` | SEO | Title, meta description, canonical, H1, Open Graph, Twitter Card & JSON-LD audit |
+| `/api/webhook-security-audit` | `$0.05` | Security | HTTPS webhook receiver probe (TLS, unsigned POST rejection, HSTS, rate limits) |
+| `/api/json-schema-audit` | `$0.05` | API | JSON Schema dialect, depth, property docs, `additionalProperties` & ReDoS hints |
+| `/api/sitemap-robots-crawl` | `$0.05` | SEO | Deep `robots.txt` & XML sitemap crawl analyzer (`lastmod`, `http://` leaks) |
+| `/api/github-release` | `$0.001` | Developer | Latest public GitHub repository release metadata & assets |
+| `/api/digest` & `/` | `$0.001` | Utility | Machine-paid deterministic public-data digest |
 
 ## MCP Client Configuration
 ```json
