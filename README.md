@@ -1,15 +1,24 @@
 # OLEG x402 Audit Tools (`io.github.foredstudio/oleg-x402-tools`)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **29 pay-per-call** Web3/EVM/Solana risk, DevSecOps, GEO AI-readiness, OpenAPI, and infrastructure audit endpoints plus **51 MCP tools** (26 paid + 25 free `sample_*` previews) over **x402 v2.7** (Base mainnet USDC, `eip155:8453`).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **34 pay-per-call** Web3/EVM/Solana proxy & holder rug-check, DeFi pool liquidity/slippage, OSV CVE, x402 conformance, DevSecOps, GEO AI-readiness, OpenAPI, and infrastructure audit endpoints plus **61 MCP tools** (31 paid + 30 free `sample_*` previews) over **x402 v2.8** (Base mainnet USDC, `eip155:8453`).
 
 ## Remote Endpoints
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (51 tools, protocol `2025-03-26`)
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (61 tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
 - **Service Manifest**: `https://x402.fored.id/.well-known/x402-service.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
 - **LLM Index**: `https://x402.fored.id/llms.txt`
 - **Health**: `https://x402.fored.id/health`
 - **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`, payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`)
+
+## New in v2.8.0 (EVM Proxy, Solana Rug-Check, OSV CVE, DeFi Liquidity & x402 Conformance)
+| Endpoint | MCP Tool | Price (Base USDC) | Description |
+|---|---|---:|---|
+| `/api/evm-proxy-source-audit` | `evm_proxy_source_audit` | `$0.10` | Base & Ethereum EIP-1967/1167 proxy slots, Blockscout/Sourcify verified source, compiler & privileged ABI auditor |
+| `/api/solana-holders-rugcheck` | `solana_holders_rugcheck` | `$0.10` | Solana SPL top-holders concentration (top-1/5/10/20 %, HHI whale index) & mint/freeze authority rug-check |
+| `/api/osv-dependency-cve-audit` | `osv_dependency_cve_audit` | `$0.10` | Live OSV.dev CVE/GHSA vulnerability scanner for npm/PyPI/crates.io/Go packages or GitHub repo manifests |
+| `/api/defi-pool-liquidity-quote` | `defi_pool_liquidity_quote` | `$0.05` | Live DexScreener pool liquidity, 24h volume, buy/sell skew & constant-product slippage quote for EVM/Solana tokens |
+| `/api/x402-facilitator-conformance` | `x402_facilitator_conformance` | `$0.05` | Full-stack x402 v2 discovery, HTTP 402/HEAD 405 route probe & facilitator health conformance suite |
 
 ## New in v2.7.0 (Web3, DevSecOps & GEO AI-Agent APIs)
 | Endpoint | MCP Tool | Price (Base USDC) | Description |
