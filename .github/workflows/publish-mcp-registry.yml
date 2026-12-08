@@ -25,7 +25,7 @@ jobs:
         run: |
           import json, os, sys, urllib.request, urllib.error
 
-          req_url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          req_url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=https://registry.modelcontextprotocol.io"
           req_tok = os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
 
           # 1. Fetch GitHub Actions OIDC JWT (default audience)
