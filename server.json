@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.foredstudio/oleg-x402-tools",
   "title": "OLEG x402 Audit Tools",
-  "description": "Remote x402 v2.9 Base USDC MCP server: 71 tools for EVM/Solana gas, DeFi TVL, Rust crates & audits.",
-  "version": "2.9.0",
+  "description": "Remote x402 v2.10 Base USDC MCP server: 81 tools for MCP/Dockerfile/OpenAPI/Solidity/llms.txt & Web3 audits.",
+  "version": "2.10.0",
   "websiteUrl": "https://x402.fored.id",
   "repository": {
     "url": "https://github.com/foredstudio/oleg-x402-tools",

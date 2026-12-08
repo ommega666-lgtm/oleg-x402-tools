@@ -2,16 +2,25 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **39 pay-per-call** Web3/EVM/Solana gas & priority fee oracles, DeFi protocol TVL & pool liquidity/slippage, Rust crates.io & OSV CVE, HTTP redirect chain, proxy & holder rug-check, x402 conformance, DevSecOps, GEO AI-readiness, OpenAPI, and infrastructure audit endpoints plus **71 MCP tools** (36 paid + 35 free `sample_*` previews) over **x402 v2.9** (Base mainnet USDC, `eip155:8453`).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **44 pay-per-call** MCP server, Dockerfile CIS security, OpenAPI 3.x breaking-change, Solidity gas/reentrancy, llms.txt AI-readiness, Web3/EVM/Solana gas & priority fee oracles, DeFi protocol TVL & pool liquidity/slippage, Rust crates.io & OSV CVE, HTTP redirect chain, proxy & holder rug-check, x402 conformance, DevSecOps, GEO AI-readiness, OpenAPI, and infrastructure audit endpoints plus **81 MCP tools** (41 paid + 40 free `sample_*` previews) over **x402 v2.10** (Base mainnet USDC, `eip155:8453`).
 
 ## Remote Endpoints
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (71 tools, protocol `2025-03-26`)
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (81 tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
 - **Service Manifest**: `https://x402.fored.id/.well-known/x402-service.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
 - **LLM Index**: `https://x402.fored.id/llms.txt`
 - **Health**: `https://x402.fored.id/health`
 - **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`, payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`)
+
+## New in v2.10.0 (MCP Audit, Dockerfile CIS, OpenAPI Breaking-Change, Solidity Gas & llms.txt)
+| Endpoint | MCP Tool | Price (Base USDC) | Description |
+|---|---|---:|---|
+| `/api/mcp-server-audit` | `mcp_server_audit` | `$0.05` | SSRF-safe remote MCP server & `server.json` manifest auditor: JSON-RPC initialize, tools/list, schema & annotation coverage, latency & x402 readiness |
+| `/api/dockerfile-security-audit` | `dockerfile_security_audit` | `$0.05` | Static CIS Docker Benchmark, hardcoded secret, root user, `curl\|sh`, risky port & apt/pip image bloat security auditor |
+| `/api/openapi-lint-audit` | `openapi_lint_audit` | `$0.05` | OpenAPI 3.x schema completeness, OWASP API security & optional `baselineUrl` breaking-change diff auditor |
+| `/api/solidity-gas-audit` | `solidity_gas_audit` | `$0.08` | Static Solidity smart-contract SWC-107 reentrancy, `tx.origin`, unchecked calls, access-control & gas optimization auditor |
+| `/api/llms-txt-audit` | `llms_txt_audit` | `$0.05` | Domain `llmstxt.org` (`/llms.txt`, `/llms-full.txt`), token estimate, `robots.txt` AI crawler matrix & `/.well-known/x402` agent readiness auditor |
 
 ## New in v2.9.0 (EVM Gas, DeFi TVL, Solana Priority Fees, Rust Crates & HTTP Redirects)
 | Endpoint | MCP Tool | Price (Base USDC) | Description |
