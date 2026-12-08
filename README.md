@@ -63,3 +63,7 @@ Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **29 pa
   }
 }
 ```
+
+## Technical Guide & 24h Manual Express Audit
+- **Walkthrough (`curl` + MCP setup)**: [Shipping 16 Pay-Per-Call Security Audit APIs Over HTTP 402 (Base USDC) and Remote MCP (dev.to)](https://dev.to/0000fored/shipping-16-pay-per-call-security-audit-apis-over-http-402-base-usdc-and-remote-mcp-3i32)
+- **24h Manual Engineering / API / Security Audit**: [https://fored.id/audit](https://fored.id/audit) (`1,500 UAH / $33` fixed price)
