@@ -1,0 +1,10 @@
+{
+  "name": "SolSeeker Radar",
+  "short_name": "SolSeeker",
+  "description": "Solana Mobile Seeker Pre-Trade Token Safety Radar powered by CoinGecko API & MWA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#14f195",
+  "orientation": "portrait"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "solseeker-radar",
+  "version": "1.0.0",
+  "description": "Solana Mobile Seeker Pre-Trade Token Safety Radar, Live CoinGecko/GeckoTerminal Risk Engine & MWA One-Tap Swap Companion",
+  "type": "module",
+  "main": "src/radar-engine.js",
+  "scripts": {
+    "test": "node --test test/radar-engine.test.mjs",
+    "check": "node src/cli.js check",
+    "trending": "node src/cli.js trending",
+    "blink": "node src/cli.js blink"
+  },
+  "keywords": ["solana", "solana-mobile", "seeker", "mwa", "coingecko", "geckoterminal", "defi", "safety"],
+  "license": "MIT"
+}
