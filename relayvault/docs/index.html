@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RelayVault — On-Chain HTTP 402 Metering on Gno.land</title>
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:#0d1117;color:#e6edf3;max-width:920px;margin:0 auto;padding:32px 20px;line-height:1.6}
+    h1,h2{color:#58a6ff}
+    .card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:20px;margin:18px 0}
+    code{background:#21262d;padding:2px 6px;border-radius:5px;font-size:0.92em}
+    video{width:100%;border-radius:8px;border:1px solid #30363d}
+    a{color:#58a6ff}
+    table{width:100%;border-collapse:collapse}
+    th,td{border-bottom:1px solid #30363d;padding:8px 10px;text-align:left}
+  </style>
+</head>
+<body>
+  <h1>RelayVault</h1>
+  <p>On-chain HTTP 402 (x402) API metering, scoped agent credit vaults, and replay-protected usage receipts on <strong>Gno.land</strong> (<code>v1.8.1</code> Interrealm v2).</p>
+  <div class="card">
+    <h2>Walkthrough Demo (30s)</h2>
+    <video controls playsinline src="./demo-relayvault.mp4"></video>
+  </div>
+  <div class="card">
+    <h2>Verified Gno Test Suite (10/10 PASS)</h2>
+    <table>
+      <tr><th>Test</th><th>Status</th><th>Gas</th></tr>
+      <tr><td><code>TestRegisterAndUpdateEndpoint</code></td><td>PASS</td><td>798,713</td></tr>
+      <tr><td><code>TestInvalidSlugAndPriceRejected</code></td><td>PASS</td><td>600,299</td></tr>
+      <tr><td><code>TestDepositAndConsumeByOperator</code></td><td>PASS</td><td>1,280,627</td></tr>
+      <tr><td><code>TestReplayProtectionPanics</code></td><td>PASS</td><td>1,153,759</td></tr>
+      <tr><td><code>TestCapAndUnauthorizedRejection</code></td><td>PASS</td><td>1,314,202</td></tr>
+      <tr><td><code>TestInsufficientBalanceRejected</code></td><td>PASS</td><td>1,003,585</td></tr>
+      <tr><td><code>TestPauseEndpointRejectsConsume</code></td><td>PASS</td><td>1,017,116</td></tr>
+      <tr><td><code>TestPauseAndWithdraw</code></td><td>PASS</td><td>1,165,915</td></tr>
+      <tr><td><code>TestTopUpExistingVault</code></td><td>PASS</td><td>997,203</td></tr>
+      <tr><td><code>TestRenderViews</code></td><td>PASS</td><td>5,602,264</td></tr>
+    </table>
+  </div>
+  <p><a href="https://github.com/foredstudio/relayvault">GitHub Repository</a></p>
+</body>
+</html>
