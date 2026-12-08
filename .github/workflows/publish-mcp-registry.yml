@@ -1,0 +1,74 @@
+name: Publish to Official MCP Registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - server.json
+      - .github/workflows/publish-mcp-registry.yml
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish server.json via GitHub OIDC
+        shell: python3 {0}
+        env:
+          ACTIONS_ID_TOKEN_REQUEST_URL: ${{ env.ACTIONS_ID_TOKEN_REQUEST_URL }}
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ${{ env.ACTIONS_ID_TOKEN_REQUEST_TOKEN }}
+        run: |
+          import json, os, sys, urllib.request, urllib.error
+
+          req_url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          req_tok = os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
+
+          # 1. Fetch GitHub Actions OIDC JWT (default audience)
+          oidc_req = urllib.request.Request(
+              req_url,
+              headers={"Authorization": f"Bearer {req_tok}", "Accept": "application/json; api-version=2.0"},
+          )
+          with urllib.request.urlopen(oidc_req, timeout=20) as r:
+              oidc_token = json.loads(r.read().decode("utf-8"))["value"]
+          print("Fetched GitHub OIDC token (len=%d)" % len(oidc_token))
+
+          # 2. Exchange OIDC token for Official MCP Registry JWT
+          auth_req = urllib.request.Request(
+              "https://registry.modelcontextprotocol.io/v0.1/auth/github-oidc",
+              data=json.dumps({"oidc_token": oidc_token}).encode("utf-8"),
+              headers={"Content-Type": "application/json", "User-Agent": "foredstudio-mcp-publisher"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(auth_req, timeout=20) as r:
+                  auth_resp = json.loads(r.read().decode("utf-8"))
+                  reg_token = auth_resp["registry_token"]
+                  print("OIDC exchange HTTP:", r.status, "expires_at:", auth_resp.get("expires_at"))
+          except urllib.error.HTTPError as e:
+              print("OIDC exchange FAILED:", e.code, e.read().decode("utf-8"))
+              sys.exit(1)
+
+          # 3. Publish server.json to /v0.1/publish
+          server_data = open("server.json", "rb").read()
+          pub_req = urllib.request.Request(
+              "https://registry.modelcontextprotocol.io/v0.1/publish",
+              data=server_data,
+              headers={
+                  "Content-Type": "application/json",
+                  "Authorization": f"Bearer {reg_token}",
+                  "User-Agent": "foredstudio-mcp-publisher",
+              },
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(pub_req, timeout=20) as r:
+                  print("PUBLISH HTTP:", r.status)
+                  print(r.read().decode("utf-8"))
+          except urllib.error.HTTPError as e:
+              print("PUBLISH FAILED:", e.code, e.read().decode("utf-8"))
+              sys.exit(1)
