@@ -1,5 +1,7 @@
 # OLEG x402 Audit Tools (`io.github.foredstudio/oleg-x402-tools`)
 
+[![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
+
 Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **34 pay-per-call** Web3/EVM/Solana proxy & holder rug-check, DeFi pool liquidity/slippage, OSV CVE, x402 conformance, DevSecOps, GEO AI-readiness, OpenAPI, and infrastructure audit endpoints plus **61 MCP tools** (31 paid + 30 free `sample_*` previews) over **x402 v2.8** (Base mainnet USDC, `eip155:8453`).
 
 ## Remote Endpoints
@@ -29,7 +31,7 @@ Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **34 pa
 | `/api/evm-abi-selector-decode` | `evm_abi_selector_decode` | `$0.02` | Smart contract 4-byte selector & ABI calldata decoder (local + OpenChain) with unlimited ERC-20/NFT approval risk flags |
 | `/api/geo-ai-readiness-audit` | `geo_ai_readiness_audit` | `$0.05` | GEO & AI-agent readiness audit: `llms.txt`, `llms-full.txt`, AI crawler matrix (`GPTBot`/`ClaudeBot`/`PerplexityBot`), JSON-LD, `agent.json`, `x402` |
 
-## Full Paid Catalog (v2.7.0 — 29 Base USDC Routes)
+## Core Paid Catalog (29 Additional Base USDC Routes — 34 Total in v2.8.0)
 | Endpoint | Price (Base USDC) | Category | Description |
 |---|---:|---|---|
 | `/api/evm-wallet-risk-audit` | `$0.05` | Web3 / Risk | Base & Ethereum wallet & smart contract risk audit |
@@ -75,4 +77,5 @@ Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **34 pa
 
 ## Technical Guide & 24h Manual Express Audit
 - **Walkthrough (`curl` + MCP setup)**: [Shipping 16 Pay-Per-Call Security Audit APIs Over HTTP 402 (Base USDC) and Remote MCP (dev.to)](https://dev.to/0000fored/shipping-16-pay-per-call-security-audit-apis-over-http-402-base-usdc-and-remote-mcp-3i32)
-- **24h Manual Engineering / API / Security Audit**: [https://fored.id/audit](https://fored.id/audit) (`1,500 UAH / $33` fixed price)
+- **24h Manual Express Technical / API / Security Audit**: [https://fored.id/audit](https://fored.id/audit) — fixed `1,500 UAH / $33` via Monobank Acquiring (API auth & rate-limit review, TLS/Nginx/Caddy headers, payment/webhook & DB integrity sanity check, prioritized fix list in 24h).
+- **Glama Directory Listing**: [https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
