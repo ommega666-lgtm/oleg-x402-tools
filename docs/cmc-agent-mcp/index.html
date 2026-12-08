@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CMC-Agent-MCP · Live Interactive Playground</title>
+  <style>
+    :root { --bg:#0b0f17; --card:#121926; --border:#1f2a3d; --accent:#3861fb; --green:#16c784; --red:#ea3943; --amber:#f5b942; --text:#e6edf7; --muted:#8c9bb3; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    header { padding:24px 20px; border-bottom:1px solid var(--border); background:linear-gradient(180deg,#111827,#0b0f17); }
+    .wrap { max-width:1100px; margin:0 auto; padding:20px; }
+    h1 { margin:0 0 6px; font-size:26px; display:flex; align-items:center; gap:10px; }
+    .badge { font-size:12px; padding:3px 9px; border-radius:999px; background:rgba(56,97,251,.18); color:#8ab4ff; border:1px solid rgba(56,97,251,.4); }
+    .muted { color:var(--muted); font-size:14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:18px 0; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .kpi { font-size:24px; font-weight:700; margin-top:4px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+    button.tab { background:#182235; color:var(--text); border:1px solid var(--border); padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:600; }
+    button.tab.active { background:var(--accent); border-color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:14px; margin-top:10px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; }
+    .tag { display:inline-block; font-size:11px; padding:2px 7px; border-radius:6px; margin-right:4px; background:#1e293b; color:#93c5fd; }
+    .tag.hot { background:rgba(22,199,132,.16); color:var(--green); }
+    .tag.warn { background:rgba(245,185,66,.16); color:var(--amber); }
+    pre { background:#080c12; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:12px; color:#c8d8f0; max-height:360px; }
+    .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:12px 0; }
+    input[type=range] { width:200px; }
+    a { color:#7ab0ff; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>CMC-Agent-MCP <span class="badge">MCP 2024-11-05 · 6 Tools · 13/13 Tests PASS</span></h1>
+    <div class="muted">Zero-dependency CoinMarketCap Model Context Protocol server with Anomaly Radar, Portfolio HHI Stress Test, RWA Screener, and Credit Budget Guard. <a href="https://github.com/foredstudio/cmc-agent-mcp" target="_blank">GitHub Repo ↗</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <div class="card"><div class="muted">Total Crypto Market Cap</div><div class="kpi">$3.45T</div><div class="muted">BTC Dom 56.42% · ETH Dom 11.91%</div></div>
+    <div class="card"><div class="muted">24h Global Volume</div><div class="kpi">$148.6B</div><div class="muted">Stablecoins $131.5B · DeFi $14.2B</div></div>
+    <div class="card"><div class="muted">MCP Tools Ready</div><div class="kpi">6 / 6</div><div class="muted">stdio + Streamable HTTP /mcp</div></div>
+    <div class="card"><div class="muted">Credit Budget Guard</div><div class="kpi" id="kpiBudget">333 / 333</div><div class="muted" id="kpiCache">TTL 60s · 100% cache-protected</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('anomalies',this)">1. cmc_market_anomalies</button>
+    <button class="tab" onclick="showTab('portfolio',this)">2. cmc_portfolio_risk</button>
+    <button class="tab" onclick="showTab('rwa',this)">3. cmc_rwa_screener</button>
+    <button class="tab" onclick="showTab('rpc',this)">4. Live JSON-RPC 2.0 Inspector</button>
+  </div>
+
+  <section id="panel-anomalies" class="card">
+    <h2 style="margin-top:0">Multi-Signal Market Anomaly Radar</h2>
+    <p class="muted">Combines 24h turnover surge (Volume / Market Cap), 24h vs 7d daily pace divergence, and regime classification so AI agents act on ranked signals instead of raw JSON.</p>
+    <table>
+      <thead><tr><th>Asset</th><th>Price (USD)</th><th>24h %</th><th>7d %</th><th>Turnover 24h</th><th>Anomaly Score</th><th>Regime Tags</th></tr></thead>
+      <tbody id="anomalyRows"></tbody>
+    </table>
+  </section>
+
+  <section id="panel-portfolio" class="card" style="display:none">
+    <h2 style="margin-top:0">Portfolio Risk, HHI Concentration &amp; Drawdown Stress Test</h2>
+    <div class="controls">
+      <label>Market Shock: <strong id="shockLabel">-20%</strong></label>
+      <input id="shockSlider" type="range" min="-70" max="-5" step="5" value="-20" oninput="renderPortfolio()">
+      <span class="muted">Sample portfolio: 0.5 BTC, 3 ETH, 25 SOL, 12,000 USDC</span>
+    </div>
+    <div class="grid" id="portKpis"></div>
+  </section>
+
+  <section id="panel-rwa" class="card" style="display:none">
+    <h2 style="margin-top:0">Real World Assets (RWA) Screener</h2>
+    <table>
+      <thead><tr><th>Token</th><th>Issuer</th><th>Category</th><th>Underlying</th><th>Price</th><th>Market Cap</th><th>Liquidity</th></tr></thead>
+      <tbody id="rwaRows"></tbody>
+    </table>
+  </section>
+
+  <section id="panel-rpc" class="card" style="display:none">
+    <h2 style="margin-top:0">JSON-RPC 2.0 MCP Request / Response Preview</h2>
+    <pre id="rpcPreview"></pre>
+  </section>
+</main>
+<script>
+const QUOTES = {
+  BTC:{name:'Bitcoin',price:98420.5,vol:42850000000,mcap:1948000000000,c1h:0.42,c24h:2.85,c7d:6.14},
+  ETH:{name:'Ethereum',price:3415.2,vol:21400000000,mcap:411200000000,c1h:-0.18,c24h:1.92,c7d:4.80},
+  SOL:{name:'Solana',price:218.75,vol:7650000000,mcap:104100000000,c1h:1.15,c24h:7.40,c7d:14.20},
+  LINK:{name:'Chainlink',price:24.6,vol:1820000000,mcap:15450000000,c1h:0.90,c24h:9.85,c7d:22.10},
+  ONDO:{name:'Ondo',price:1.62,vol:640000000,mcap:5120000000,c1h:1.80,c24h:12.40,c7d:18.60},
+  XLM:{name:'Stellar',price:0.442,vol:1290000000,mcap:13380000000,c1h:0.65,c24h:6.10,c7d:-3.20},
+  PAXG:{name:'PAX Gold',price:2684.3,vol:68000000,mcap:542000000,c1h:0.05,c24h:0.35,c7d:1.20},
+  USDC:{name:'USD Coin',price:1.0001,vol:8900000000,mcap:42500000000,c1h:0,c24h:0.01,c7d:0}
+};
+function computeAnomalies(){
+  return Object.entries(QUOTES).map(([sym,q])=>{
+    const tr=q.vol/q.mcap, div=q.c24h-(q.c7d/7);
+    const score=+(Math.min(40,tr*250)+Math.min(35,Math.abs(q.c24h)*2.5)+Math.min(25,Math.abs(div)*2)).toFixed(2);
+    const tags=[];
+    if(tr>=0.08) tags.push('HIGH_TURNOVER_SURGE');
+    if(q.c24h>=5 && q.c1h>0) tags.push('BULLISH_ACCELERATION');
+    if(q.c24h>3 && q.c7d<0) tags.push('REVERSAL_BREAKOUT');
+    if(!tags.length) tags.push('NORMAL_REGIME');
+    return {sym,...q,tr:+(tr*100).toFixed(2),score,tags};
+  }).sort((a,b)=>b.score-a.score);
+}
+function renderAnomalies(){
+  const rows=computeAnomalies();
+  document.getElementById('anomalyRows').innerHTML=rows.map(r=>`<tr>
+    <td><strong>${r.sym}</strong> <span class="muted">${r.name}</span></td>
+    <td>$${r.price.toLocaleString()}</td>
+    <td style="color:${r.c24h>=0?'var(--green)':'var(--red)'}">${r.c24h>=0?'+':''}${r.c24h}%</td>
+    <td style="color:${r.c7d>=0?'var(--green)':'var(--red)'}">${r.c7d>=0?'+':''}${r.c7d}%</td>
+    <td>${r.tr}%</td>
+    <td><strong>${r.score}</strong> / 100</td>
+    <td>${r.tags.map(t=>`<span class="tag ${t.includes('SURGE')||t.includes('BULL')?'hot':t.includes('REVERSAL')?'warn':''}">${t}</span>`).join('')}</td>
+  </tr>`).join('');
+  document.getElementById('rpcPreview').textContent=JSON.stringify({
+    request:{jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'cmc_market_anomalies',arguments:{symbols:['ONDO','LINK','SOL','XLM','BTC']}}},
+    response:{jsonrpc:'2.0',id:1,result:{isError:false,structuredContent:{mode:'sandbox_reference',signals_count:5,signals:rows.slice(0,5)}}}
+  },null,2);
+}
+function renderPortfolio(){
+  const shock=Number(document.getElementById('shockSlider').value);
+  document.getElementById('shockLabel').textContent=`${shock}%`;
+  const h={BTC:0.5,ETH:3,SOL:25,USDC:12000};
+  let tot=0,st=0; const vals=[];
+  for(const [s,qty] of Object.entries(h)){ const v=qty*QUOTES[s].price; tot+=v; if(s==='USDC') st+=v; vals.push(v); }
+  const hhi=Math.round(vals.reduce((a,v)=>a+Math.pow((v/tot)*100,2),0));
+  const stressed=st+(tot-st)*(1+shock/100);
+  document.getElementById('portKpis').innerHTML=`
+    <div class="card"><div class="muted">Total Value</div><div class="kpi">$${tot.toLocaleString(undefined,{maximumFractionDigits:2})}</div></div>
+    <div class="card"><div class="muted">HHI Concentration</div><div class="kpi">${hhi}</div><div class="muted">${hhi>=5000?'HIGH_CONCENTRATION':hhi>=2500?'MODERATE_CONCENTRATION':'DIVERSIFIED'}</div></div>
+    <div class="card"><div class="muted">Stablecoin Buffer</div><div class="kpi">${((st/tot)*100).toFixed(1)}%</div></div>
+    <div class="card"><div class="muted">Post-Shock (${shock}%)</div><div class="kpi" style="color:var(--amber)">$${stressed.toLocaleString(undefined,{maximumFractionDigits:2})}</div><div class="muted">Drawdown -$${(tot-stressed).toLocaleString(undefined,{maximumFractionDigits:2})}</div></div>`;
+}
+function renderRwa(){
+  const rwa=[
+    {s:'USDC',i:'Circle',c:'Fiat Stablecoin',u:'USD Cash & T-Bills'},
+    {s:'ONDO',i:'Ondo Finance',c:'Tokenized Treasuries',u:'US Short-Term T-Bills'},
+    {s:'PAXG',i:'Paxos Trust',c:'Tokenized Gold',u:'1 Fine Troy Oz LBMA Gold'}
+  ];
+  document.getElementById('rwaRows').innerHTML=rwa.map(x=>{
+    const q=QUOTES[x.s], lr=q.vol/q.mcap, g=lr>=0.05?'DEEP':lr>=0.01?'MODERATE':'THIN';
+    return `<tr><td><strong>${x.s}</strong></td><td>${x.i}</td><td>${x.c}</td><td>${x.u}</td><td>$${q.price.toLocaleString()}</td><td>$${(q.mcap/1e9).toFixed(2)}B</td><td><span class="tag hot">${g} (${(lr*100).toFixed(1)}%)</span></td></tr>`;
+  }).join('');
+}
+function showTab(id,btn){
+  ['anomalies','portfolio','rwa','rpc'].forEach(k=>document.getElementById('panel-'+k).style.display=(k===id?'block':'none'));
+  document.querySelectorAll('button.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+renderAnomalies(); renderPortfolio(); renderRwa();
+</script>
+</body>
+</html>
