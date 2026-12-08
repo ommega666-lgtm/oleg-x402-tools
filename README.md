@@ -2,16 +2,25 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **34 pay-per-call** Web3/EVM/Solana proxy & holder rug-check, DeFi pool liquidity/slippage, OSV CVE, x402 conformance, DevSecOps, GEO AI-readiness, OpenAPI, and infrastructure audit endpoints plus **61 MCP tools** (31 paid + 30 free `sample_*` previews) over **x402 v2.8** (Base mainnet USDC, `eip155:8453`).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **39 pay-per-call** Web3/EVM/Solana gas & priority fee oracles, DeFi protocol TVL & pool liquidity/slippage, Rust crates.io & OSV CVE, HTTP redirect chain, proxy & holder rug-check, x402 conformance, DevSecOps, GEO AI-readiness, OpenAPI, and infrastructure audit endpoints plus **71 MCP tools** (36 paid + 35 free `sample_*` previews) over **x402 v2.9** (Base mainnet USDC, `eip155:8453`).
 
 ## Remote Endpoints
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (61 tools, protocol `2025-03-26`)
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (71 tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
 - **Service Manifest**: `https://x402.fored.id/.well-known/x402-service.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
 - **LLM Index**: `https://x402.fored.id/llms.txt`
 - **Health**: `https://x402.fored.id/health`
 - **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`, payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`)
+
+## New in v2.9.0 (EVM Gas, DeFi TVL, Solana Priority Fees, Rust Crates & HTTP Redirects)
+| Endpoint | MCP Tool | Price (Base USDC) | Description |
+|---|---|---:|---|
+| `/api/evm-gas-fee-oracle` | `evm_gas_fee_oracle` | `$0.02` | Live Base, Ethereum, Arbitrum, Optimism & Polygon EIP-1559 gas/priority fee oracle with Gwei tiers & USD tx cost estimates |
+| `/api/defi-protocol-tvl-audit` | `defi_protocol_tvl_audit` | `$0.05` | Live DeFiLlama protocol TVL, 7d/30d drawdown, chain concentration, mcap/TVL & audit stability risk score |
+| `/api/solana-priority-fee-oracle` | `solana_priority_fee_oracle` | `$0.02` | Live Solana mainnet-beta slot, TPS & microLamports/CU priority fee percentiles (p50/p75/p90) with SOL/USD cost tiers |
+| `/api/crate-rust-pkg-audit` | `crate_rust_pkg_audit` | `$0.05` | Live crates.io & OSV.dev Rust package supply-chain, yanked ratio, MSRV & RUSTSEC/CVE vulnerability trust auditor |
+| `/api/http-redirect-chain-audit` | `http_redirect_chain_audit` | `$0.05` | SSRF-safe hop-by-hop HTTPS redirect chain, HTTPS→HTTP downgrade, redirect loop, cross-domain hop & HSTS auditor |
 
 ## New in v2.8.0 (EVM Proxy, Solana Rug-Check, OSV CVE, DeFi Liquidity & x402 Conformance)
 | Endpoint | MCP Tool | Price (Base USDC) | Description |
