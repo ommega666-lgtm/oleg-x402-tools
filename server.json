@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.foredstudio/oleg-x402-tools",
   "title": "OLEG x402 Audit Tools",
-  "description": "Remote x402 v2.33 & Tempo MPP Base USDC MCP: 250 paid Web3, DeFi, DNS/TLS, OpenAPI & DevSecOps APIs (495 MCP tools, RFC 9727 api-catalog).",
-  "version": "2.33.0",
+  "description": "Remote x402 v2.34 & Tempo MPP Base USDC MCP: 260 paid Web3, DeFi, DNS/TLS, OpenAPI & DevSecOps APIs (515 MCP tools).",
+  "version": "2.34.0",
   "websiteUrl": "https://x402.fored.id",
   "repository": {
     "url": "https://github.com/foredstudio/oleg-x402-tools",
