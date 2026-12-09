@@ -93,7 +93,10 @@ Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **44 pa
 }
 ```
 
-## Technical Guide & 24h Manual Express Audit
+## Free 10s Live Mini-Audit & Instant Paid Audits
+- **Free 10-Second Live TLS, Security Headers, Speed & SEO Mini-Audit**: [https://fored.id/audit](https://fored.id/audit) — enter any URL (or `POST https://fored.id/api/mini-audit`) to get your top 3 real issues immediately with zero signup.
+- **Instant Automated Full Audit Report (`299 UAH / ~$6.60`)**: [https://fored.id/audit](https://fored.id/audit) — instant Monobank Acquiring checkout (card / Apple Pay / Google Pay) for a full 17-point TLS, headers, CSP/CORS, cookie & SEO fix report (~15 min) or pay per-call in Base USDC via `https://x402.fored.id/`.
+- **24h Manual Express Technical / API / Security Audit (`1,500 UAH / $33`)**: [https://fored.id/audit](https://fored.id/audit) — direct senior engineer review of API auth, rate limits, webhooks, payment/DB integrity & prioritized fixes.
+- **CLI Quick-Scan Gist**: [https://gist.github.com/foredstudio/224afaa62343cacbec6c4dc3d4aa6ffd](https://gist.github.com/foredstudio/224afaa62343cacbec6c4dc3d4aa6ffd)
 - **Walkthrough (`curl` + MCP setup)**: [Shipping 16 Pay-Per-Call Security Audit APIs Over HTTP 402 (Base USDC) and Remote MCP (dev.to)](https://dev.to/0000fored/shipping-16-pay-per-call-security-audit-apis-over-http-402-base-usdc-and-remote-mcp-3i32)
-- **24h Manual Express Technical / API / Security Audit**: [https://fored.id/audit](https://fored.id/audit) — fixed `1,500 UAH / $33` via Monobank Acquiring (API auth & rate-limit review, TLS/Nginx/Caddy headers, payment/webhook & DB integrity sanity check, prioritized fix list in 24h).
 - **Glama Directory Listing**: [https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
