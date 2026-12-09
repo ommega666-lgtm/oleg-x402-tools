@@ -3,7 +3,7 @@
   "name": "io.github.foredstudio/oleg-x402-tools",
   "title": "OLEG x402 Audit Tools",
   "description": "Remote x402 v2.17 Base USDC MCP: 173 tools (DEX Quote, Base Wallet, DKIM, YAML, RSS, Cache, JWT, Regex, Cron).",
-  "version": "2.17.0",
+  "version": "2.18.0",
   "websiteUrl": "https://x402.fored.id",
   "repository": {
     "url": "https://github.com/foredstudio/oleg-x402-tools",
