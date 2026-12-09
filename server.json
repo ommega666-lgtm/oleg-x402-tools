@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.foredstudio/oleg-x402-tools",
   "title": "OLEG x402 Audit Tools",
-  "description": "Remote x402 v2.17 Base USDC MCP: 173 tools (DEX Quote, Base Wallet, DKIM, YAML, RSS, Cache, JWT, Regex, Cron).",
+  "description": "Remote x402 v2.18 Base USDC MCP: 173 tools & 89 APIs for Web3, DNS/TLS, OpenAPI & DevSecOps.",
   "version": "2.18.0",
   "websiteUrl": "https://x402.fored.id",
   "repository": {
