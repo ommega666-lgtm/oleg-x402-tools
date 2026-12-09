@@ -2,14 +2,14 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **206+ pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **407 MCP tools** (paid + free `sample_*` previews) over **x402 v2.27.0** (Base Mainnet USDC, `eip155:8453`, `$0.001–$0.10`/call, no API key required).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **216+ pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **427 MCP tools** (paid + free `sample_*` previews) over **x402 v2.28.0** (Base Mainnet USDC, `eip155:8453`, `$0.001–$0.10`/call, no API key required).
 
 Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/SEO scan** and unlock an instant 17-point automated report (**299 UAH / ~$6.60 via Monobank Acquiring, <60s webhook auto-fulfillment**) at **[https://fored.id/audit](https://fored.id/audit)**.
 
 ## Remote Endpoints & AI Discovery
 - **Web Audit Funnel (Monobank UAH / Apple Pay / Google Pay)**: `https://fored.id/audit` (free 10s scan: `POST https://fored.id/api/mini-audit`)
 - **Root LLM Index**: `https://fored.id/llms.txt`
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (407 tools, protocol `2025-03-26`)
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (427 tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
 - **A2A Agent Card**: `https://x402.fored.id/.well-known/agent.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
@@ -33,6 +33,20 @@ curl -sS "https://x402.fored.id/api/sample/geo-ai-readiness-audit?domain=x402.fo
 # 3. Inspect live HTTP 402 PAYMENT-REQUIRED challenge (Base Mainnet USDC)
 curl -i -sS "https://x402.fored.id/api/dns-tls-audit?domain=example.com" | head -n 20
 ```
+
+## New in v2.28.0 (DNS Email Auth, Robots/Sitemap AI, x402 Header, ABI Collisions, JSON Schema ReDoS, JWKS, SEO/JSON-LD, ERC-20 Honeypot, MCP Prompt-Injection & Webhook HMAC)
+| Endpoint | MCP Tool | Price (Base USDC) | Description |
+|---|---|---:|---|
+| `/api/dns-spf-dmarc-dkim-policy-auditor` | `dns_spf_dmarc_dkim_policy_auditor` | `$0.02` | Deterministic DNS SPF (RFC 7208 10-lookup limit, `+all`), DMARC (`p=none`, `pct`, `rua`), and DKIM RSA key strength auditor |
+| `/api/robots-sitemap-ai-crawler-auditor` | `robots_sitemap_ai_crawler_auditor` | `$0.01` | Deterministic `robots.txt` and XML sitemap auditor for AI bot policies (`GPTBot`, `ClaudeBot`, `PerplexityBot`), `crawl-delay`, and `http://` URLs |
+| `/api/x402-payment-header-verifier` | `x402_payment_header_verifier` | `$0.01` | Deterministic x402 `PAYMENT-REQUIRED` base64/JSON decoder and compliance validator (v2 schema, CAIP-2, Base USDC, `payTo`, TTL) |
+| `/api/solidity-abi-selector-collision-auditor` | `solidity_abi_selector_collision_auditor` | `$0.02` | Deterministic Solidity ABI JSON auditor for duplicate signatures, privileged admin/upgrade functions, `selfdestruct`, and payable fallbacks |
+| `/api/json-schema-redos-and-strictness-auditor` | `json_schema_redos_and_strictness_auditor` | `$0.01` | Deterministic JSON Schema linter for catastrophic backtracking ReDoS regexes, missing `additionalProperties: false`, and unbounded strings/arrays |
+| `/api/jwt-jwk-jwks-security-auditor` | `jwt_jwk_jwks_security_auditor` | `$0.02` | Deterministic JWT and JWKS JSON security auditor for `alg=none`, leaked private key fields (`d`/`p`/`q`), `jku`/`x5u` SSRF, and weak RSA keys |
+| `/api/seo-opengraph-jsonld-grader` | `seo_opengraph_jsonld_grader` | `$0.01` | Deterministic HTML SEO, Open Graph, and JSON-LD structured data grader (title/description, canonical, viewport, H1, OG, JSON-LD) |
+| `/api/smart-contract-erc20-fee-and-honeypot-linter` | `smart_contract_erc20_fee_and_honeypot_linter` | `$0.02` | Deterministic Solidity ERC-20 token honeypot linter detecting blacklist/freeze traps, mutable sell/buy fees, unrestricted `mint()`, and `delegatecall` |
+| `/api/mcp-tool-schema-prompt-injection-auditor` | `mcp_tool_schema_prompt_injection_auditor` | `$0.02` | Deterministic MCP `tools/list` auditor detecting tool-poisoning prompt injections, zero-width Unicode chars, and secret-exfiltration parameters |
+| `/api/webhook-hmac-replay-config-auditor` | `webhook_hmac_replay_config_auditor` | `$0.01` | Deterministic webhook config auditor for HTTPS enforcement, SSRF private-IP targets, HMAC-SHA256 signing, constant-time compare, and replay TTL |
 
 ## New in v2.10.0 (MCP Audit, Dockerfile CIS, OpenAPI Breaking-Change, Solidity Gas & llms.txt)
 | Endpoint | MCP Tool | Price (Base USDC) | Description |
