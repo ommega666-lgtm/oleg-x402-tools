@@ -2,16 +2,37 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **44 pay-per-call** MCP server, Dockerfile CIS security, OpenAPI 3.x breaking-change, Solidity gas/reentrancy, llms.txt AI-readiness, Web3/EVM/Solana gas & priority fee oracles, DeFi protocol TVL & pool liquidity/slippage, Rust crates.io & OSV CVE, HTTP redirect chain, proxy & holder rug-check, x402 conformance, DevSecOps, GEO AI-readiness, OpenAPI, and infrastructure audit endpoints plus **81 MCP tools** (41 paid + 40 free `sample_*` previews) over **x402 v2.10** (Base mainnet USDC, `eip155:8453`).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **90 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **173 MCP tools** (paid + free `sample_*` previews) over **x402 v2.18.0** (Base Mainnet USDC, `eip155:8453`, `$0.001–$0.10`/call, no API key required).
 
-## Remote Endpoints
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (81 tools, protocol `2025-03-26`)
+Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/SEO scan** and unlock an instant 17-point automated report (**299 UAH / ~$6.60 via Monobank Acquiring, <60s webhook auto-fulfillment**) at **[https://fored.id/audit](https://fored.id/audit)**.
+
+## Remote Endpoints & AI Discovery
+- **Web Audit Funnel (Monobank UAH / Apple Pay / Google Pay)**: `https://fored.id/audit` (free 10s scan: `POST https://fored.id/api/mini-audit`)
+- **Root LLM Index**: `https://fored.id/llms.txt`
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (173 tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
-- **Service Manifest**: `https://x402.fored.id/.well-known/x402-service.json`
+- **A2A Agent Card**: `https://x402.fored.id/.well-known/agent.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
-- **LLM Index**: `https://x402.fored.id/llms.txt`
+- **x402 LLM Index**: `https://x402.fored.id/llms.txt`
 - **Health**: `https://x402.fored.id/health`
 - **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`, payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`)
+
+## Working `curl` Quickstart (Zero API Key)
+
+```bash
+# 1. Free 10-second live TLS, security headers & SEO scan (fored.id/audit)
+curl -sS -X POST https://fored.id/api/mini-audit \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://fored.id"}' | jq '{score, grade, checks_passed, checks_total, tls}'
+
+# 2. Free live sample schemas on x402.fored.id (no payment required)
+curl -sS "https://x402.fored.id/api/sample/dns-tls-audit?domain=example.com" | jq .
+curl -sS "https://x402.fored.id/api/sample/headers-security-audit?url=https://example.com" | jq .
+curl -sS "https://x402.fored.id/api/sample/geo-ai-readiness-audit?domain=x402.fored.id" | jq .
+
+# 3. Inspect live HTTP 402 PAYMENT-REQUIRED challenge (Base Mainnet USDC)
+curl -i -sS "https://x402.fored.id/api/dns-tls-audit?domain=example.com" | head -n 20
+```
 
 ## New in v2.10.0 (MCP Audit, Dockerfile CIS, OpenAPI Breaking-Change, Solidity Gas & llms.txt)
 | Endpoint | MCP Tool | Price (Base USDC) | Description |
