@@ -93,10 +93,11 @@ Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **44 pa
 }
 ```
 
-## Free 10s Live Mini-Audit & Instant Paid Audits
-- **Free 10-Second Live TLS, Security Headers, Speed & SEO Mini-Audit**: [https://fored.id/audit](https://fored.id/audit) — enter any URL (or `POST https://fored.id/api/mini-audit`) to get your top 3 real issues immediately with zero signup.
-- **Instant Automated Full Audit Report (`299 UAH / ~$6.60`)**: [https://fored.id/audit](https://fored.id/audit) — instant Monobank Acquiring checkout (card / Apple Pay / Google Pay) for a full 17-point TLS, headers, CSP/CORS, cookie & SEO fix report (~15 min) or pay per-call in Base USDC via `https://x402.fored.id/`.
+## Free 10s Live Mini-Audit & Instant Paid Audits (<60s Webhook Fulfillment)
+- **Free 10-Second Live TLS, Security Headers, Speed & SEO Mini-Audit**: [https://fored.id/audit](https://fored.id/audit) — enter any URL (or `POST https://fored.id/api/mini-audit`) to get your top 3 real issues immediately with zero signup (`fored.id` itself scores **100/100 Grade A**, 13/13 checks).
+- **Instant Automated Full 17-Point Audit Report (`299 UAH / ~$6.60`)**: [https://fored.id/audit](https://fored.id/audit) — instant Monobank Acquiring checkout (card / Apple Pay / Google Pay) with OpenSSL ECDSA SHA-256 `X-Sign` webhook auto-fulfillment in **<60 seconds** (full 17-point TLS, headers, CSP/CORS, cookies, SPF/DMARC, exposed dotfiles, SEO + Nginx/Caddy fixes in HTML & `.md`), or pay per-call in Base USDC via `https://x402.fored.id/`.
 - **24h Manual Express Technical / API / Security Audit (`1,500 UAH / $33`)**: [https://fored.id/audit](https://fored.id/audit) — direct senior engineer review of API auth, rate limits, webhooks, payment/DB integrity & prioritized fixes.
-- **CLI Quick-Scan Gist**: [https://gist.github.com/foredstudio/224afaa62343cacbec6c4dc3d4aa6ffd](https://gist.github.com/foredstudio/224afaa62343cacbec6c4dc3d4aa6ffd)
+- **Live Benchmark CLI Gist**: [https://gist.github.com/foredstudio/86b11b98431555d49b8623fa1506c648](https://gist.github.com/foredstudio/86b11b98431555d49b8623fa1506c648) · [Quick-Scan Gist](https://gist.github.com/foredstudio/224afaa62343cacbec6c4dc3d4aa6ffd)
+- **Live Before/After Security Guide (`dev.to`)**: [From 49/100 (Grade F) to 100/100 (Grade A) in 6 Lines: Live HTTP Security Benchmarks + Instant 17-Point Audit](https://dev.to/0000fored/from-49100-grade-f-to-100100-grade-a-in-6-lines-live-http-security-benchmarks-instant-26d1)
 - **Walkthrough (`curl` + MCP setup)**: [Shipping 16 Pay-Per-Call Security Audit APIs Over HTTP 402 (Base USDC) and Remote MCP (dev.to)](https://dev.to/0000fored/shipping-16-pay-per-call-security-audit-apis-over-http-402-base-usdc-and-remote-mcp-3i32)
 - **Glama Directory Listing**: [https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
