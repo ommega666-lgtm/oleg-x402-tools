@@ -36,7 +36,7 @@ class TestCMCClientAndBudget(unittest.TestCase):
         self.assertTrue(g2["cached"])
 
     def test_credit_budget_guard_enforces_limit(self):
-        c = CMCClient(api_key="dummy-key", daily_credit_limit=2)
+        c = CMCClient(api_key="", daily_credit_limit=2)
         c.budget.record_spend(2)
         self.assertFalse(c.budget.can_spend(1))
         self.assertEqual(c.budget.to_dict()["remaining"], 0)
