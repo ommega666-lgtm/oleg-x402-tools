@@ -2,14 +2,14 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **350 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **695 MCP tools** (paid + free `sample_*` previews) over **x402 v2.48** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **354 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **703 MCP tools** (paid + free `sample_*` previews) over **x402 v2.49** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
 
 Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/SEO scan** and unlock an instant 17-point automated report (**299 UAH / ~$6.60 via Monobank Acquiring, <60s webhook auto-fulfillment**) at **[https://fored.id/audit](https://fored.id/audit)**.
 
 ## Remote Endpoints & AI Discovery
 - **Web Audit Funnel (Monobank UAH / Apple Pay / Google Pay)**: `https://fored.id/audit` (free 10s scan: `POST https://fored.id/api/mini-audit`)
 - **Root LLM Index**: `https://fored.id/llms.txt`
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (695 tools, protocol `2025-03-26`)
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (703 tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
 - **A2A Agent Card**: `https://x402.fored.id/.well-known/agent.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
@@ -33,6 +33,14 @@ curl -sS "https://x402.fored.id/api/sample/geo-ai-readiness-audit?domain=x402.fo
 # 3. Inspect live HTTP 402 PAYMENT-REQUIRED challenge (Base Mainnet USDC)
 curl -i -sS "https://x402.fored.id/api/dns-tls-audit?domain=example.com" | head -n 20
 ```
+
+## New in v2.49.0 (GitHub Actions Security, TLS Cipher Suites, OpenSSH Hardening & Envoy Proxy Security)
+| Endpoint | MCP Tool | Price (Base+Polygon USDC) | Description |
+|---|---|---:|---|
+| `/api/github-actions-workflow-security-audit` | `github_actions_workflow_security_audit` | `$0.01` | Deterministic GitHub Actions YAML security auditor (`pull_request_target` pwn-request checkouts, `permissions: write-all`, script injection, secret echoes, unpinned action refs, `persist-credentials`) |
+| `/api/tls-cipher-suite-audit` | `tls_cipher_suite_audit` | `$0.01` | Deterministic TLS protocol & cipher suite auditor (deprecated SSLv2/SSLv3/TLSv1.0/1.1, broken RC4/3DES/EXPORT/NULL/MD5, non-PFS RSA, CBC padding-oracle suites, TLS 1.3 AEAD readiness) |
+| `/api/ssh-config-hardening-audit` | `ssh_config_hardening_audit` | `$0.01` | Deterministic OpenSSH `sshd_config` CIS Benchmark auditor (`Protocol 1`, `PermitRootLogin`, `PasswordAuthentication`, `PermitEmptyPasswords`, X11/Agent forwarding, `MaxAuthTries`, weak SHA-1/CBC crypto) |
+| `/api/envoy-proxy-security-audit` | `envoy_proxy_security_audit` | `$0.01` | Deterministic Envoy Proxy YAML security auditor (public `0.0.0.0` admin interface, missing `DownstreamTlsContext`, legacy TLS, `use_remote_address: false` XFF spoofing, path normalization, wildcard CORS, rate limits) |
 
 ## New in v2.48.0 (Nginx Security Config, Dockerfile CIS Benchmark, Terraform IAM Least-Privilege & Kubernetes RBAC Escalation)
 | Endpoint | MCP Tool | Price (Base+Polygon USDC) | Description |
