@@ -1,17 +1,20 @@
-# OLEG Agent Verification & Developer Utilities (x402 v2.58 · Base+Polygon USDC + Tempo MPP · Coinbase Bazaar + A2A)
+# OLEG Agent Verification & Developer Utilities (x402 v2.59 · Base+Polygon USDC + Tempo MPP · Coinbase CDP Bazaar + A2A)
 Conversion & Telemetry API: https://x402.fored.id/api/stats/conversion
 Free Sample Endpoints: https://x402.fored.id/api/sample/x402-probe | https://x402.fored.id/api/sample/github-release | https://x402.fored.id/api/sample/dns-tls-audit?domain=example.com
 Payee: 0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9
 Network: eip155:8453 (Base Mainnet USDC) & eip155:137 (Polygon USDC)
-Facilitator: https://facilitator.payai.network
+Facilitators: Coinbase CDP v2 (https://api.cdp.coinbase.com/platform/v2/x402, env-gated) + PayAI (https://facilitator.payai.network)
+Directory Verification: x402-list.com verified (366 routes) | x402-trust.com verified | Official MCP Registry v2.59.0
 MCP: https://x402.fored.id/mcp
 A2A: https://x402.fored.id/a2a
 Tempo MPP Manifest: https://x402.fored.id/.well-known/mpp.json
 
-## Quickstart (Copy-Pasteable x402-fetch / curl / MCP)
+## Quickstart (Copy-Pasteable x402-fetch / curl / MCP / LangChain / CrewAI)
 - curl (inspect 402 PAYMENT-REQUIRED): curl -i 'https://x402.fored.id/api/x402-probe?url=https%3A%2F%2Fx402.fored.id%2Fapi%2Fdns-tls-audit'
 - x402-fetch (auto-pay Base USDC): import { wrapFetchWithPayment } from 'x402-fetch'; const res = await wrapFetchWithPayment(fetch, walletClient)('https://x402.fored.id/api/github-release?owner=coinbase&repo=x402');
 - MCP Streamable HTTP: curl -sS -X POST https://x402.fored.id/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+- LangChain MCP: MultiServerMCPClient({"oleg-x402-tools": {"transport": "streamable_http", "url": "https://x402.fored.id/mcp"}})
+- CrewAI MCP: MCPServerAdapter({"url": "https://x402.fored.id/mcp", "transport": "streamable-http"})
 
 ## TOP 15 Proven-Paying Endpoints (93+ Paid Base USDC Calls, $4.047 USDC)
 - #1 GET https://x402.fored.id/ ($0.001 USDC · 5 paid · MCP: digest) — Low-friction x402 discovery & public-data digest.

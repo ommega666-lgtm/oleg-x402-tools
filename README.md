@@ -2,7 +2,7 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **366 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **727 MCP tools** (paid + free `sample_*` previews) over **x402 v2.58** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required; **93+ verified paid calls / $4.047 USDC**).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **366 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **727 MCP tools** (paid + free `sample_*` previews) over **x402 v2.59** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required; **93+ verified paid calls / $4.047 USDC**; **x402-list.com ownership verified** for 366 routes; **Coinbase CDP v2 facilitator ready** with automatic PayAI fallback).
 
 Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/SEO scan** and unlock an instant 17-point automated report (**299 UAH / ~$6.60 via Monobank Acquiring, <60s webhook auto-fulfillment**) at **[https://fored.id/audit](https://fored.id/audit)**.
 
@@ -16,7 +16,8 @@ Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/S
 - **x402 LLM Index**: `https://x402.fored.id/llms.txt`
 - **Live Conversion Stats**: `https://x402.fored.id/api/stats/conversion`
 - **Health**: `https://x402.fored.id/health`
-- **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`) & Polygon (`eip155:137`), payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`
+- **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`) & Polygon (`eip155:137`), payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitators: Coinbase CDP v2 (`https://api.cdp.coinbase.com/platform/v2/x402`, env-gated ES256/Ed25519 JWT) + PayAI (`https://facilitator.payai.network`)
+- **Directory Verification**: `x402-list.com` ownership **verified** (366 routes), `x402-trust.com` verified badge, `settled.tools` 79/79, `x402scan` 126+, Official MCP Registry `v2.59.0`, MCPize active
 
 ## Quickstart (`x402-fetch` & `curl`)
 
@@ -69,6 +70,22 @@ Every endpoint below is pinned at the top of `/.well-known/x402`, `/llms.txt`, `
     }
   }
 }
+```
+
+### LangChain / CrewAI / Python Agent Integration
+
+```python
+# LangChain MCP Adapters (Streamable HTTP — 727 tools, zero API key)
+from langchain_mcp_adapters.client import MultiServerMCPClient
+
+client = MultiServerMCPClient({
+    "oleg-x402-tools": {"transport": "streamable_http", "url": "https://x402.fored.id/mcp"}
+})
+tools = await client.get_tools()
+
+# CrewAI MCPServerAdapter
+# from crewai_tools import MCPServerAdapter
+# with MCPServerAdapter({"url": "https://x402.fored.id/mcp", "transport": "streamable-http"}) as tools: ...
 ```
 
 ## Working `curl` Quickstart (Zero API Key)
