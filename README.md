@@ -18,6 +18,7 @@ Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/S
 - **Health**: `https://x402.fored.id/health`
 - **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`) & Polygon (`eip155:137`), payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitators: Coinbase CDP v2 (`https://api.cdp.coinbase.com/platform/v2/x402`, env-gated ES256/Ed25519 JWT) + PayAI (`https://facilitator.payai.network`)
 - **Directory Verification**: `x402-list.com` ownership **verified** (366 routes), `x402-trust.com` verified badge, `settled.tools` 79/79, `x402scan` 126+, Official MCP Registry `v2.59.0`, MCPize active
+- [Radar Cripto Omega x402 Suite](https://tryponcho.com/m/x402.omegascriptsvip.com) ([GitHub](https://github.com/ommega666-lgtm/omega-x402-suite) | [x402scan](https://www.x402scan.com/recipient/0x1f4EE77D40AF1bb7b2B88AEBB34dE41048623E59/resources)) — 8 live x402 v2 pay-per-call endpoints on Base Mainnet (USDC): anti-rug token scanner, domain phishing audit, Base wallet check, headless Chromium Markdown scraper, code security scanner, OCR, and GPU Whisper transcription (`$0.02`–`$0.25` USDC).
 
 ## Quickstart (`x402-fetch` & `curl`)
 
