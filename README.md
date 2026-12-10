@@ -2,14 +2,14 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **330+ pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **655+ MCP tools** (paid + free `sample_*` previews) over **x402 v2.44** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **338 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **671 MCP tools** (paid + free `sample_*` previews) over **x402 v2.45** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
 
 Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/SEO scan** and unlock an instant 17-point automated report (**299 UAH / ~$6.60 via Monobank Acquiring, <60s webhook auto-fulfillment**) at **[https://fored.id/audit](https://fored.id/audit)**.
 
 ## Remote Endpoints & AI Discovery
 - **Web Audit Funnel (Monobank UAH / Apple Pay / Google Pay)**: `https://fored.id/audit` (free 10s scan: `POST https://fored.id/api/mini-audit`)
 - **Root LLM Index**: `https://fored.id/llms.txt`
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (655+ tools, protocol `2025-03-26`)
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (671 tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
 - **A2A Agent Card**: `https://x402.fored.id/.well-known/agent.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
@@ -33,6 +33,14 @@ curl -sS "https://x402.fored.id/api/sample/geo-ai-readiness-audit?domain=x402.fo
 # 3. Inspect live HTTP 402 PAYMENT-REQUIRED challenge (Base Mainnet USDC)
 curl -i -sS "https://x402.fored.id/api/dns-tls-audit?domain=example.com" | head -n 20
 ```
+
+## New in v2.45.0 (Dockerfile CIS, CSP Header XSS, Solidity ERC-20/EIP-2612 Permit & GraphQL SDL Security)
+| Endpoint | MCP Tool | Price (Base+Polygon USDC) | Description |
+|---|---|---:|---|
+| `/api/dockerfile-cis-audit` | `dockerfile_cis_audit` | `$0.01` | Deterministic Dockerfile CIS Benchmark auditor (root user, unpinned `:latest`, hardcoded ENV/ARG secrets, `curl|sh`, exposed ports) |
+| `/api/csp-header-security-audit` | `csp_header_security_audit` | `$0.01` | Deterministic Content-Security-Policy (CSP) XSS & clickjacking auditor (`unsafe-inline`, wildcards, `object-src`, `frame-ancestors`) |
+| `/api/sol-erc20-permit-audit` | `sol_erc20_permit_audit` | `$0.01` | Deterministic Solidity ERC-20 & EIP-2612 `permit()` static auditor (deadline/nonce replay, `ecrecover` zero-addr/malleability, CEI reentrancy, unrestricted mint) |
+| `/api/graphql-schema-security-audit` | `graphql_schema_security_audit` | `$0.01` | Deterministic GraphQL SDL security auditor (cyclic DoS graphs, unbounded lists, exposed secret fields, unguarded admin/delete mutations) |
 
 ## New in v2.28.0 (DNS Email Auth, Robots/Sitemap AI, x402 Header, ABI Collisions, JSON Schema ReDoS, JWKS, SEO/JSON-LD, ERC-20 Honeypot, MCP Prompt-Injection & Webhook HMAC)
 | Endpoint | MCP Tool | Price (Base USDC) | Description |
