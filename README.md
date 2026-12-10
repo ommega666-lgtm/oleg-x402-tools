@@ -2,14 +2,14 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **346 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **687 MCP tools** (paid + free `sample_*` previews) over **x402 v2.47** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **350 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **695 MCP tools** (paid + free `sample_*` previews) over **x402 v2.48** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
 
 Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/SEO scan** and unlock an instant 17-point automated report (**299 UAH / ~$6.60 via Monobank Acquiring, <60s webhook auto-fulfillment**) at **[https://fored.id/audit](https://fored.id/audit)**.
 
 ## Remote Endpoints & AI Discovery
 - **Web Audit Funnel (Monobank UAH / Apple Pay / Google Pay)**: `https://fored.id/audit` (free 10s scan: `POST https://fored.id/api/mini-audit`)
 - **Root LLM Index**: `https://fored.id/llms.txt`
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (687 tools, protocol `2025-03-26`)
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (695 tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
 - **A2A Agent Card**: `https://x402.fored.id/.well-known/agent.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
@@ -33,6 +33,14 @@ curl -sS "https://x402.fored.id/api/sample/geo-ai-readiness-audit?domain=x402.fo
 # 3. Inspect live HTTP 402 PAYMENT-REQUIRED challenge (Base Mainnet USDC)
 curl -i -sS "https://x402.fored.id/api/dns-tls-audit?domain=example.com" | head -n 20
 ```
+
+## New in v2.48.0 (Nginx Security Config, Dockerfile CIS Benchmark, Terraform IAM Least-Privilege & Kubernetes RBAC Escalation)
+| Endpoint | MCP Tool | Price (Base+Polygon USDC) | Description |
+|---|---|---:|---|
+| `/api/nginx-security-config-audit` | `nginx_security_config_audit` | `$0.01` | Deterministic Nginx security & TLS auditor (legacy SSLv2/3/TLSv1/1.1, `proxy_ssl_verify off`, `autoindex on`, cleartext port 80, `server_tokens`, HSTS/nosniff/frame headers, `limit_req`) |
+| `/api/dockerfile-cis-benchmark-audit` | `dockerfile_cis_benchmark_audit` | `$0.01` | Deterministic Dockerfile CIS Benchmark & supply-chain auditor (`:latest`/unpinned base, root `USER`, remote `ADD`, `curl|bash`, hardcoded `ENV/ARG` secrets, `EXPOSE 22`, `HEALTHCHECK`) |
+| `/api/terraform-iam-least-privilege-audit` | `terraform_iam_least_privilege_audit` | `$0.01` | Deterministic Terraform AWS IAM least-privilege auditor (wildcard `*`/`iam:*` actions, `AdministratorAccess`, `Resource "*"`, `iam:PassRole` escalation, public principals, unconditioned `sts:AssumeRole`) |
+| `/api/kubernetes-rbac-escalation-audit` | `kubernetes_rbac_escalation_audit` | `$0.01` | Deterministic Kubernetes RBAC privilege-escalation auditor (`cluster-admin` bindings, wildcard `*` rules, `escalate/bind/impersonate` verbs, `system:unauthenticated`, `secrets` read, `pods/exec`) |
 
 ## New in v2.47.0 (Nginx TLS Hardening, Systemd Sandboxing, SQL Zero-Downtime Migrations & OAuth 2.0/PKCE Security)
 | Endpoint | MCP Tool | Price (Base+Polygon USDC) | Description |
