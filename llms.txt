@@ -1,0 +1,25 @@
+# OLEG x402 Audit Tools (https://x402.fored.id)
+
+Remote Streamable HTTP MCP server (https://x402.fored.id/mcp, 727 tools, protocol 2025-03-26) and 366 pay-per-call x402 v2.52 APIs (Base eip155:8453 & Polygon eip155:137 USDC, $0.001-$0.10/call, zero API key required).
+
+## Discovery
+- MCP Endpoint: https://x402.fored.id/mcp
+- x402 Catalog: https://x402.fored.id/.well-known/x402
+- A2A Agent Card: https://x402.fored.id/.well-known/agent.json
+- OpenAPI 3.1: https://x402.fored.id/openapi.json
+- Live Health: https://x402.fored.id/health
+- Payment Rail: x402 v2 exact USDC on Base (eip155:8453) & Polygon (eip155:137), payee 0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9, facilitator https://facilitator.payai.network
+
+## Top-Converting Paid Endpoints
+- GET https://x402.fored.id/api/x402-probe?url=<url> ($0.05 USDC) - x402 v2 Endpoint Compliance Probe
+- GET https://x402.fored.id/api/github-repo-health?repo=<owner/repo> ($0.10 USDC) - GitHub Repository Health & Bus-Factor Audit
+- GET https://x402.fored.id/api/seo-meta-audit?url=<url> ($0.05 USDC) - SEO & Social Metadata Audit
+- GET https://x402.fored.id/api/webhook-security-audit?url=<url> ($0.05 USDC) - Webhook Receiver Security Audit
+- GET https://x402.fored.id/api/json-schema-audit?url=<url> ($0.05 USDC) - JSON Schema Security & Quality Linter
+- GET https://x402.fored.id/api/sitemap-robots-crawl?url=<url> ($0.05 USDC) - Sitemap & Robots.txt Crawl Analyzer
+- GET https://x402.fored.id/api/github-release?repo=<owner/repo> ($0.001 USDC) - GitHub Latest Release Inspector
+
+## Free Sample Endpoints (No Payment Required)
+- GET https://x402.fored.id/api/sample/dns-tls-audit?domain=example.com
+- GET https://x402.fored.id/api/sample/headers-security-audit?url=https://example.com
+- GET https://x402.fored.id/api/sample/geo-ai-readiness-audit?domain=x402.fored.id

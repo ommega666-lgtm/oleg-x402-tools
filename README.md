@@ -17,6 +17,33 @@ Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/S
 - **Health**: `https://x402.fored.id/health`
 - **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`) & Polygon (`eip155:137`), payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`
 
+## Top-Converting Paid Endpoints (Base & Polygon USDC)
+
+Every endpoint below returns a standard **HTTP 402 `PAYMENT-REQUIRED`** header (x402 v2, Base `eip155:8453` & Polygon `eip155:137` USDC, payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`) with zero API keys or signup required.
+
+| Endpoint | What It Audits / Returns | Price (USDC) | Copy-Paste `curl` (Inspect 402 Challenge) |
+| --- | --- | --- | --- |
+| `GET /api/x402-probe` | Probes any public URL for x402 v2 compliance (`PAYMENT-REQUIRED` header decode, rail/asset/payee check) | `$0.05` | `curl -i -sS "https://x402.fored.id/api/x402-probe?url=https://x402.fored.id/api/github-release"` |
+| `GET /api/github-repo-health` | Deep GitHub community profile, contributor bus-factor concentration, release cadence & health score | `$0.10` | `curl -i -sS "https://x402.fored.id/api/github-repo-health?repo=foredstudio/oleg-x402-tools"` |
+| `GET /api/seo-meta-audit` | Audits public HTML pages for SEO & social metadata (title, meta description, canonical, OpenGraph, Twitter cards) | `$0.05` | `curl -i -sS "https://x402.fored.id/api/seo-meta-audit?url=https://fored.id"` |
+| `GET /api/webhook-security-audit` | Safely probes public HTTPS webhook receivers (TLS trust, unsigned POST rejection, headers) | `$0.05` | `curl -i -sS "https://x402.fored.id/api/webhook-security-audit?url=https://example.com/webhook"` |
+| `GET /api/json-schema-audit` | Audits public JSON Schema documents (`$schema` dialect, depth/complexity, pattern safety) | `$0.05` | `curl -i -sS "https://x402.fored.id/api/json-schema-audit?url=https://json.schemastore.org/package.json"` |
+| `GET /api/sitemap-robots-crawl` | Deep `robots.txt` & XML sitemap crawl analyzer (`Disallow`/`Allow` rules, crawl directives, broken links) | `$0.05` | `curl -i -sS "https://x402.fored.id/api/sitemap-robots-crawl?url=https://fored.id"` |
+| `GET /api/github-release` | Latest public GitHub repository release tag, publish timestamp, URL & downloadable assets | `$0.001` | `curl -i -sS "https://x402.fored.id/api/github-release?repo=foredstudio/oleg-x402-tools"` |
+
+### Remote MCP Config (Claude Desktop / Cursor / Codex / Gemini CLI)
+
+```json
+{
+  "mcpServers": {
+    "oleg-x402-tools": {
+      "type": "http",
+      "url": "https://x402.fored.id/mcp"
+    }
+  }
+}
+```
+
 ## Working `curl` Quickstart (Zero API Key)
 
 ```bash
