@@ -2,34 +2,61 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **366 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **727 MCP tools** (paid + free `sample_*` previews) over **x402 v2.52** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **366 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **727 MCP tools** (paid + free `sample_*` previews) over **x402 v2.58** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required; **93+ verified paid calls / $4.047 USDC**).
 
 Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/SEO scan** and unlock an instant 17-point automated report (**299 UAH / ~$6.60 via Monobank Acquiring, <60s webhook auto-fulfillment**) at **[https://fored.id/audit](https://fored.id/audit)**.
 
 ## Remote Endpoints & AI Discovery
 - **Web Audit Funnel (Monobank UAH / Apple Pay / Google Pay)**: `https://fored.id/audit` (free 10s scan: `POST https://fored.id/api/mini-audit`)
 - **Root LLM Index**: `https://fored.id/llms.txt`
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (727 tools, protocol `2025-03-26`)
-- **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (727 tools, protocol `2025-03-26`, `featuredTop15PaidEndpoints`)
+- **x402 Discovery**: `https://x402.fored.id/.well-known/x402` & `https://x402.fored.id/.well-known/x402.json`
 - **A2A Agent Card**: `https://x402.fored.id/.well-known/agent.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
 - **x402 LLM Index**: `https://x402.fored.id/llms.txt`
+- **Live Conversion Stats**: `https://x402.fored.id/api/stats/conversion`
 - **Health**: `https://x402.fored.id/health`
 - **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`) & Polygon (`eip155:137`), payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`
 
-## Top-Converting Paid Endpoints (Base & Polygon USDC)
+## Quickstart (`x402-fetch` & `curl`)
 
-Every endpoint below returns a standard **HTTP 402 `PAYMENT-REQUIRED`** header (x402 v2, Base `eip155:8453` & Polygon `eip155:137` USDC, payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`) with zero API keys or signup required.
+```js
+import { wrapFetchWithPayment } from 'x402-fetch';
+const fetchWithPayment = wrapFetchWithPayment(fetch, walletClient);
 
-| Endpoint | What It Audits / Returns | Price (USDC) | Copy-Paste `curl` (Inspect 402 Challenge) |
-| --- | --- | --- | --- |
-| `GET /api/x402-probe` | Probes any public URL for x402 v2 compliance (`PAYMENT-REQUIRED` header decode, rail/asset/payee check) | `$0.05` | `curl -i -sS "https://x402.fored.id/api/x402-probe?url=https://x402.fored.id/api/github-release"` |
-| `GET /api/github-repo-health` | Deep GitHub community profile, contributor bus-factor concentration, release cadence & health score | `$0.10` | `curl -i -sS "https://x402.fored.id/api/github-repo-health?repo=foredstudio/oleg-x402-tools"` |
-| `GET /api/seo-meta-audit` | Audits public HTML pages for SEO & social metadata (title, meta description, canonical, OpenGraph, Twitter cards) | `$0.05` | `curl -i -sS "https://x402.fored.id/api/seo-meta-audit?url=https://fored.id"` |
-| `GET /api/webhook-security-audit` | Safely probes public HTTPS webhook receivers (TLS trust, unsigned POST rejection, headers) | `$0.05` | `curl -i -sS "https://x402.fored.id/api/webhook-security-audit?url=https://example.com/webhook"` |
-| `GET /api/json-schema-audit` | Audits public JSON Schema documents (`$schema` dialect, depth/complexity, pattern safety) | `$0.05` | `curl -i -sS "https://x402.fored.id/api/json-schema-audit?url=https://json.schemastore.org/package.json"` |
-| `GET /api/sitemap-robots-crawl` | Deep `robots.txt` & XML sitemap crawl analyzer (`Disallow`/`Allow` rules, crawl directives, broken links) | `$0.05` | `curl -i -sS "https://x402.fored.id/api/sitemap-robots-crawl?url=https://fored.id"` |
-| `GET /api/github-release` | Latest public GitHub repository release tag, publish timestamp, URL & downloadable assets | `$0.001` | `curl -i -sS "https://x402.fored.id/api/github-release?repo=foredstudio/oleg-x402-tools"` |
+// Auto-pay $0.05 Base USDC for x402 v2 compliance probe
+const res = await fetchWithPayment(
+  'https://x402.fored.id/api/x402-probe?url=https%3A%2F%2Fx402.fored.id%2Fapi%2Fdns-tls-audit'
+);
+console.log(await res.json());
+```
+
+```bash
+# Inspect HTTP 402 PAYMENT-REQUIRED header (zero cost)
+curl -i -sS "https://x402.fored.id/api/github-release?owner=coinbase&repo=x402"
+```
+
+## TOP 15 Proven-Paying Endpoints (Base & Polygon USDC)
+
+Every endpoint below is pinned at the top of `/.well-known/x402`, `/llms.txt`, `/mcp`, and `/` and returns a standard **HTTP 402 `PAYMENT-REQUIRED`** header on `GET`/`POST`/`HEAD` (and RFC `405` with `Allow: GET, POST, HEAD, OPTIONS` on unsupported methods) with zero API keys or signup required.
+
+| # | Endpoint | Paid | Price (USDC) | MCP Tool | Copy-Paste `curl` (Inspect 402 Challenge) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `GET /` | 5 | `$0.001` | `digest` | `curl -i -sS "https://x402.fored.id/"` |
+| 2 | `GET /api/x402-probe` | 5 | `$0.05` | `x402_probe` | `curl -i -sS "https://x402.fored.id/api/x402-probe?url=https%3A%2F%2Fx402.fored.id%2Fapi%2Fdns-tls-audit"` |
+| 3 | `GET /api/github-release` | 2 | `$0.02` | `github_release` | `curl -i -sS "https://x402.fored.id/api/github-release?owner=coinbase&repo=x402"` |
+| 4 | `GET /api/github-repo-health` | 2 | `$0.10` | `github_repo_health` | `curl -i -sS "https://x402.fored.id/api/github-repo-health?owner=coinbase&repo=x402"` |
+| 5 | `GET /api/json-schema-audit` | 2 | `$0.05` | `json_schema_audit` | `curl -i -sS "https://x402.fored.id/api/json-schema-audit?url=https%3A%2F%2Fx402.fored.id%2Fopenapi.json"` |
+| 6 | `GET /api/seo-meta-audit` | 2 | `$0.05` | `seo_meta_audit` | `curl -i -sS "https://x402.fored.id/api/seo-meta-audit?url=https%3A%2F%2Fgithub.com"` |
+| 7 | `GET /api/sitemap-robots-crawl` | 2 | `$0.05` | `sitemap_robots_crawl` | `curl -i -sS "https://x402.fored.id/api/sitemap-robots-crawl?domain=cloudflare.com"` |
+| 8 | `GET /api/webhook-security-audit` | 2 | `$0.05` | `webhook_security_audit` | `curl -i -sS "https://x402.fored.id/api/webhook-security-audit?url=https%3A%2F%2Fx402.fored.id%2Fhealth"` |
+| 9 | `GET /api/a2a-agent-card-audit` | 1 | `$0.05` | `a2a_agent_card_audit` | `curl -i -sS "https://x402.fored.id/api/a2a-agent-card-audit?url=https%3A%2F%2Fx402.fored.id%2F.well-known%2Fagent-card.json"` |
+| 10 | `GET /api/apache-htaccess-audit` | 1 | `$0.05` | `apache_htaccess_audit` | `curl -i -sS "https://x402.fored.id/api/apache-htaccess-audit?conf=Options+-Indexes"` |
+| 11 | `GET /api/base-usdc-calldata-builder` | 1 | `$0.03` | `base_usdc_calldata_builder` | `curl -i -sS "https://x402.fored.id/api/base-usdc-calldata-builder?to=0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9&amountUsdc=1"` |
+| 12 | `GET /api/base-wallet-portfolio-audit` | 1 | `$0.05` | `base_wallet_portfolio_audit` | `curl -i -sS "https://x402.fored.id/api/base-wallet-portfolio-audit?address=0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9"` |
+| 13 | `GET /api/base64-hex-hash-toolkit` | 1 | `$0.02` | `base64_hex_hash_toolkit` | `curl -i -sS "https://x402.fored.id/api/base64-hex-hash-toolkit?text=oleg-x402&mode=encode"` |
+| 14 | `GET /api/caddyfile-config-audit` | 1 | `$0.05` | `caddyfile_config_audit` | `curl -i -sS "https://x402.fored.id/api/caddyfile-config-audit?caddyfile=example.com+%7B+reverse_proxy+127.0.0.1%3A8787+%7D"` |
+| 15 | `GET /api/cidr-subnet-calculator` | 1 | `$0.02` | `cidr_subnet_calculator` | `curl -i -sS "https://x402.fored.id/api/cidr-subnet-calculator?cidr=10.42.8.0%2F22"` |
 
 ### Remote MCP Config (Claude Desktop / Cursor / Codex / Gemini CLI)
 

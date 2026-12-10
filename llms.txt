@@ -1,25 +1,45 @@
-# OLEG x402 Audit Tools (https://x402.fored.id)
+# OLEG Agent Verification & Developer Utilities (x402 v2.58 · Base+Polygon USDC + Tempo MPP · Coinbase Bazaar + A2A)
+Conversion & Telemetry API: https://x402.fored.id/api/stats/conversion
+Free Sample Endpoints: https://x402.fored.id/api/sample/x402-probe | https://x402.fored.id/api/sample/github-release | https://x402.fored.id/api/sample/dns-tls-audit?domain=example.com
+Payee: 0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9
+Network: eip155:8453 (Base Mainnet USDC) & eip155:137 (Polygon USDC)
+Facilitator: https://facilitator.payai.network
+MCP: https://x402.fored.id/mcp
+A2A: https://x402.fored.id/a2a
+Tempo MPP Manifest: https://x402.fored.id/.well-known/mpp.json
 
-Remote Streamable HTTP MCP server (https://x402.fored.id/mcp, 727 tools, protocol 2025-03-26) and 366 pay-per-call x402 v2.52 APIs (Base eip155:8453 & Polygon eip155:137 USDC, $0.001-$0.10/call, zero API key required).
+## Quickstart (Copy-Pasteable x402-fetch / curl / MCP)
+- curl (inspect 402 PAYMENT-REQUIRED): curl -i 'https://x402.fored.id/api/x402-probe?url=https%3A%2F%2Fx402.fored.id%2Fapi%2Fdns-tls-audit'
+- x402-fetch (auto-pay Base USDC): import { wrapFetchWithPayment } from 'x402-fetch'; const res = await wrapFetchWithPayment(fetch, walletClient)('https://x402.fored.id/api/github-release?owner=coinbase&repo=x402');
+- MCP Streamable HTTP: curl -sS -X POST https://x402.fored.id/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 
-## Discovery
-- MCP Endpoint: https://x402.fored.id/mcp
-- x402 Catalog: https://x402.fored.id/.well-known/x402
-- A2A Agent Card: https://x402.fored.id/.well-known/agent.json
-- OpenAPI 3.1: https://x402.fored.id/openapi.json
-- Live Health: https://x402.fored.id/health
-- Payment Rail: x402 v2 exact USDC on Base (eip155:8453) & Polygon (eip155:137), payee 0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9, facilitator https://facilitator.payai.network
+## TOP 15 Proven-Paying Endpoints (93+ Paid Base USDC Calls, $4.047 USDC)
+- #1 GET https://x402.fored.id/ ($0.001 USDC · 5 paid · MCP: digest) — Low-friction x402 discovery & public-data digest.
+- #2 GET https://x402.fored.id/api/x402-probe?url=https%3A%2F%2Fx402.fored.id%2Fapi%2Fdns-tls-audit ($0.05 USDC · 5 paid · MCP: x402_probe) — x402 v2 compliance & PAYMENT-REQUIRED header probe.
+- #3 GET https://x402.fored.id/api/github-release?owner=coinbase&repo=x402 ($0.02 USDC · 2 paid · MCP: github_release) — Latest public GitHub release & assets metadata.
+- #4 GET https://x402.fored.id/api/github-repo-health?owner=coinbase&repo=x402 ($0.10 USDC · 2 paid · MCP: github_repo_health) — GitHub bus-factor & engineering health audit.
+- #5 GET https://x402.fored.id/api/json-schema-audit?url=https%3A%2F%2Fx402.fored.id%2Fopenapi.json ($0.05 USDC · 2 paid · MCP: json_schema_audit) — JSON Schema dialect, strictness & ReDoS audit.
+- #6 GET https://x402.fored.id/api/seo-meta-audit?url=https%3A%2F%2Fgithub.com ($0.05 USDC · 2 paid · MCP: seo_meta_audit) — SEO, Open Graph, Twitter Card & JSON-LD audit.
+- #7 GET https://x402.fored.id/api/sitemap-robots-crawl?domain=cloudflare.com ($0.05 USDC · 2 paid · MCP: sitemap_robots_crawl) — Deep robots.txt & XML sitemap crawler.
+- #8 GET https://x402.fored.id/api/webhook-security-audit?url=https%3A%2F%2Fx402.fored.id%2Fhealth ($0.05 USDC · 2 paid · MCP: webhook_security_audit) — HTTPS webhook TLS, unsigned POST & HSTS probe.
+- #9 GET https://x402.fored.id/api/a2a-agent-card-audit?url=https%3A%2F%2Fx402.fored.id%2F.well-known%2Fagent-card.json ($0.05 USDC · 1 paid · MCP: a2a_agent_card_audit) — A2A agent-card.json v0.3 conformance & security audit.
+- #10 GET https://x402.fored.id/api/apache-htaccess-audit?conf=Options+-Indexes ($0.05 USDC · 1 paid · MCP: apache_htaccess_audit) — Apache .htaccess security & hardening audit.
+- #11 GET https://x402.fored.id/api/base-usdc-calldata-builder?to=0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9&amountUsdc=1 ($0.03 USDC · 1 paid · MCP: base_usdc_calldata_builder) — Base USDC ERC-20 transfer/approve calldata builder.
+- #12 GET https://x402.fored.id/api/base-wallet-portfolio-audit?address=0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9 ($0.05 USDC · 1 paid · MCP: base_wallet_portfolio_audit) — Base wallet portfolio & x402 readiness audit.
+- #13 GET https://x402.fored.id/api/base64-hex-hash-toolkit?text=oleg-x402&mode=encode ($0.02 USDC · 1 paid · MCP: base64_hex_hash_toolkit) — Base64/Hex encoding & cryptographic hash toolkit.
+- #14 GET https://x402.fored.id/api/caddyfile-config-audit?caddyfile=example.com+%7B+reverse_proxy+127.0.0.1%3A8787+%7D ($0.05 USDC · 1 paid · MCP: caddyfile_config_audit) — Caddyfile TLS, reverse-proxy & header security audit.
+- #15 GET https://x402.fored.id/api/cidr-subnet-calculator?cidr=10.42.8.0%2F22 ($0.02 USDC · 1 paid · MCP: cidr_subnet_calculator) — CIDR subnet calculator & overlap analyzer.
 
-## Top-Converting Paid Endpoints
-- GET https://x402.fored.id/api/x402-probe?url=<url> ($0.05 USDC) - x402 v2 Endpoint Compliance Probe
-- GET https://x402.fored.id/api/github-repo-health?repo=<owner/repo> ($0.10 USDC) - GitHub Repository Health & Bus-Factor Audit
-- GET https://x402.fored.id/api/seo-meta-audit?url=<url> ($0.05 USDC) - SEO & Social Metadata Audit
-- GET https://x402.fored.id/api/webhook-security-audit?url=<url> ($0.05 USDC) - Webhook Receiver Security Audit
-- GET https://x402.fored.id/api/json-schema-audit?url=<url> ($0.05 USDC) - JSON Schema Security & Quality Linter
-- GET https://x402.fored.id/api/sitemap-robots-crawl?url=<url> ($0.05 USDC) - Sitemap & Robots.txt Crawl Analyzer
-- GET https://x402.fored.id/api/github-release?repo=<owner/repo> ($0.001 USDC) - GitHub Latest Release Inspector
-
-## Free Sample Endpoints (No Payment Required)
-- GET https://x402.fored.id/api/sample/dns-tls-audit?domain=example.com
-- GET https://x402.fored.id/api/sample/headers-security-audit?url=https://example.com
-- GET https://x402.fored.id/api/sample/geo-ai-readiness-audit?domain=x402.fored.id
+## Paid Endpoints (HTTP 402 x402 exact USDC)
+- GET https://x402.fored.id/api/dns-tls-audit?domain=<host> ($0.05 USDC) — Single-call DNS/SPF/DMARC/CAA + TLS cert + HTTPS security header audit with risk score & ALLOW/WARN/RISK verdict.
+- GET https://x402.fored.id/api/repo-audit?owner=<owner>&repo=<repo> ($0.10 USDC) — Single-call GitHub supply-chain & maintenance trust score (license, freshness, releases, SECURITY.md).
+- GET https://x402.fored.id/api/x402-probe?url=<https_url> ($0.05 USDC) — Single-call x402 v2 endpoint compliance probe (HTTP 402, PAYMENT-REQUIRED header decode, network/asset/amount/payTo, latency).
+- GET https://x402.fored.id/api/headers-security-audit?url=<https_url> ($0.05 USDC) — Deep HTTP security headers audit (HSTS, CSP, X-Frame-Options, COOP/COEP/CORP, Permissions-Policy, Referrer-Policy, Set-Cookie flags) with 0-100 score & A-F grade.
+- GET https://x402.fored.id/api/robots-llms-audit?domain=<host> ($0.05 USDC) — AI-readiness & SEO audit (robots.txt, sitemap.xml, llms.txt, /.well-known/ai-plugin.json, agent.json, x402).
+- GET https://x402.fored.id/api/ssl-cert-inspect?domain=<host> ($0.05 USDC) — Detailed X.509/TLS certificate & chain inspection (SANs, cipher suite, protocol, expiry, OCSP/issuer).
+- GET https://x402.fored.id/api/openapi-lint?url=<https_openapi_json_url> ($0.10 USDC) — OpenAPI/Swagger JSON validation & security linter (version, servers, auth schemes, response schemas, PII/query warnings).
+- GET https://x402.fored.id/api/rdap-domain-audit?domain=<host> ($0.05 USDC) — RDAP domain trust audit (age, registrar, expiry, DNSSEC, EPP statuses).
+- GET https://x402.fored.id/api/email-auth-audit?domain=<host> ($0.05 USDC) — Deep email anti-spoofing audit (SPF, DMARC policy, MX, MTA-STS, TLS-RPT, BIMI) with 0-100 score.
+- GET https://x402.fored.id/api/npm-pkg-audit?pkg=<name> ($0.05 USDC) — Public npm package supply-chain audit (age, maintainers, deprecated, license, repo, trust score).
+- GET https://x402.fored.id/api/pypi-pkg-audit?pkg=<name> ($0.05 USDC) — Public PyPI package supply-chain audit (releases, license, Python versions, project_urls, yanked check).
+- GET https://x402.fored.id/api/github-repo-health?owner=<owner>&repo=<repo> ($0.10 USDC) — GitHub community profile, bus-factor contributor concentration, language mix, and engineering health score.
