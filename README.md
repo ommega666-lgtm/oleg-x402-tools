@@ -2,14 +2,14 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **358 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **711 MCP tools** (paid + free `sample_*` previews) over **x402 v2.50** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **362 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **719 MCP tools** (paid + free `sample_*` previews) over **x402 v2.51** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
 
 Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/SEO scan** and unlock an instant 17-point automated report (**299 UAH / ~$6.60 via Monobank Acquiring, <60s webhook auto-fulfillment**) at **[https://fored.id/audit](https://fored.id/audit)**.
 
 ## Remote Endpoints & AI Discovery
 - **Web Audit Funnel (Monobank UAH / Apple Pay / Google Pay)**: `https://fored.id/audit` (free 10s scan: `POST https://fored.id/api/mini-audit`)
 - **Root LLM Index**: `https://fored.id/llms.txt`
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (711 tools, protocol `2025-03-26`)
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (719 tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
 - **A2A Agent Card**: `https://x402.fored.id/.well-known/agent.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
@@ -33,6 +33,15 @@ curl -sS "https://x402.fored.id/api/sample/geo-ai-readiness-audit?domain=x402.fo
 # 3. Inspect live HTTP 402 PAYMENT-REQUIRED challenge (Base Mainnet USDC)
 curl -i -sS "https://x402.fored.id/api/dns-tls-audit?domain=example.com" | head -n 20
 ```
+
+## New in v2.51.0 (Vault HCL Policy, WireGuard VPN, Consul ACL & CoreDNS Corefile Security)
+
+| Endpoint | MCP Tool | Price | Description |
+| --- | --- | --- | --- |
+| `/api/vault-policy-security-audit` | `vault_policy_security_audit` | `$0.01` | Deterministic HashiCorp Vault HCL policy auditor (wildcard `path "*"`, `sudo` capability, `sys/*` & `auth/*`/`identity/*` escalation, broad `secret/data/*` writes, missing parameter constraints & wrapping TTL) |
+| `/api/wireguard-config-security-audit` | `wireguard_config_security_audit` | `$0.01` | Deterministic WireGuard VPN config auditor (hardcoded raw Base64 `PrivateKey`, remote `curl\|sh` hooks, unrestricted `0.0.0.0/0` without firewall kill-switch, missing `PresharedKey` PQC, `PostDown`, `PersistentKeepalive`) |
+| `/api/consul-acl-security-audit` | `consul_acl_security_audit` | `$0.01` | Deterministic HashiCorp Consul ACL & mesh auditor (`acl.enabled = false`, `default_policy = "allow"`, `acl`/`operator` write, wildcard `service_prefix`/`key_prefix` write, missing mutual TLS verify & gossip encryption) |
+| `/api/coredns-corefile-security-audit` | `coredns_corefile_security_audit` | `$0.01` | Deterministic CoreDNS Corefile DNS security auditor (unrestricted AXFR `transfer to *`, open recursive forwarders without `acl`, cleartext upstream vs DoT `tls://`, `0.0.0.0` Prometheus, `debug`, missing `loop`/`bufsize`) |
 
 ## New in v2.50.0 (Traefik Security, ArgoCD GitOps, Istio mTLS/AuthZ & Ansible Playbook Hardening)
 | Endpoint | MCP Tool | Price (Base+Polygon USDC) | Description |
