@@ -2,20 +2,20 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **216+ pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **427 MCP tools** (paid + free `sample_*` previews) over **x402 v2.28.0** (Base Mainnet USDC, `eip155:8453`, `$0.001–$0.10`/call, no API key required).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **330+ pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **655+ MCP tools** (paid + free `sample_*` previews) over **x402 v2.44** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
 
 Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/SEO scan** and unlock an instant 17-point automated report (**299 UAH / ~$6.60 via Monobank Acquiring, <60s webhook auto-fulfillment**) at **[https://fored.id/audit](https://fored.id/audit)**.
 
 ## Remote Endpoints & AI Discovery
 - **Web Audit Funnel (Monobank UAH / Apple Pay / Google Pay)**: `https://fored.id/audit` (free 10s scan: `POST https://fored.id/api/mini-audit`)
 - **Root LLM Index**: `https://fored.id/llms.txt`
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (427 tools, protocol `2025-03-26`)
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (655+ tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
 - **A2A Agent Card**: `https://x402.fored.id/.well-known/agent.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
 - **x402 LLM Index**: `https://x402.fored.id/llms.txt`
 - **Health**: `https://x402.fored.id/health`
-- **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`, payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`)
+- **Payment Rail**: x402 v2, exact USDC on Base (`eip155:8453`) & Polygon (`eip155:137`), payee `0x3E8e8bf8F83bb88be3529293f6c76F0F10Eab6a9`, facilitator `https://facilitator.payai.network`
 
 ## Working `curl` Quickstart (Zero API Key)
 
