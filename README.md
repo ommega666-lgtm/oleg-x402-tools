@@ -2,14 +2,14 @@
 
 [![foredstudio/oleg-x402-tools MCP server](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools/badges/score.svg)](https://glama.ai/mcp/servers/foredstudio/oleg-x402-tools)
 
-Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **342 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **679 MCP tools** (paid + free `sample_*` previews) over **x402 v2.46** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
+Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering **346 pay-per-call** Web3, Smart-Contract, DeFi, DevSecOps, IaC/Kubernetes/Terraform, DNS/TLS/DMARC, MCP/A2A/OpenAPI, and developer verification endpoints plus **687 MCP tools** (paid + free `sample_*` previews) over **x402 v2.47** (Base Mainnet `eip155:8453` + Polygon `eip155:137` USDC, `$0.001–$0.10`/call, no API key required).
 
 Prefer a browser UI or fiat checkout? Run a **free 10-second live security/TLS/SEO scan** and unlock an instant 17-point automated report (**299 UAH / ~$6.60 via Monobank Acquiring, <60s webhook auto-fulfillment**) at **[https://fored.id/audit](https://fored.id/audit)**.
 
 ## Remote Endpoints & AI Discovery
 - **Web Audit Funnel (Monobank UAH / Apple Pay / Google Pay)**: `https://fored.id/audit` (free 10s scan: `POST https://fored.id/api/mini-audit`)
 - **Root LLM Index**: `https://fored.id/llms.txt`
-- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (679 tools, protocol `2025-03-26`)
+- **MCP (Streamable HTTP)**: `https://x402.fored.id/mcp` (687 tools, protocol `2025-03-26`)
 - **x402 Discovery**: `https://x402.fored.id/.well-known/x402`
 - **A2A Agent Card**: `https://x402.fored.id/.well-known/agent.json`
 - **OpenAPI 3.1 Spec**: `https://x402.fored.id/openapi.json`
@@ -34,7 +34,7 @@ curl -sS "https://x402.fored.id/api/sample/geo-ai-readiness-audit?domain=x402.fo
 curl -i -sS "https://x402.fored.id/api/dns-tls-audit?domain=example.com" | head -n 20
 ```
 
-## New in v2.46.0 (Nginx TLS Hardening, Systemd Sandboxing, SQL Zero-Downtime Migrations & OAuth 2.0/PKCE Security)
+## New in v2.47.0 (Nginx TLS Hardening, Systemd Sandboxing, SQL Zero-Downtime Migrations & OAuth 2.0/PKCE Security)
 | Endpoint | MCP Tool | Price (Base+Polygon USDC) | Description |
 |---|---|---:|---|
 | `/api/nginx-hardening-audit` | `nginx_hardening_audit` | `$0.01` | Deterministic Nginx security & TLS auditor (legacy TLSv1/1.1, off-by-slash alias traversal, `autoindex`, `server_tokens`, HSTS/nosniff/clickjacking headers) |
